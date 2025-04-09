@@ -1,0 +1,67 @@
+[
+      {
+        "id": 1,
+        "name": "Chicken And Olive Pizza",
+        "price": 19.0,
+        "rating": 4.5,
+        "image": "/images/chicken_pizza.jpg",
+        "category": "Chicken"
+      },
+      {
+        "id": 2,
+        "name": "Chicken Masala",
+        "price": 99.0,
+        "rating": 5.0,
+        "image": "/images/chicken_masala.jpg",
+        "category": "Chicken"
+      },
+      {
+        "id": 3,
+        "name": "Rosted Chicken",
+        "price": 65.0,
+        "rating": 2.5,
+        "image": "/images/roasted_chicken.jpg",
+        "category": "Chicken"
+      },
+      {
+        "id": 4,
+        "name": "Chicken Wings",
+        "price": 28.0,
+        "rating": 3.5,
+        "image": "/images/chicken_wings.jpg",
+        "category": "Chicken"
+      },
+      {
+        "id": 5,
+        "name": "Grilled Fish",
+        "price": 33.0,
+        "rating": 4.0,
+        "image": "/images/fish_dish.jpg",
+        "category": "Seafood"
+      },
+      {
+        "id": 6,
+        "name": "Shrimp Curry",
+        "price": 50.0,
+        "rating": 4.8,
+        "image": "/images/shrimp_curry.jpg",
+        "category": "Seafood"
+      },
+      {
+        "id": 7,
+        "name": "Cheese Burger",
+        "price": 14.0,
+        "rating": 4.2,
+        "image": "/images/cheese_burger.jpg",
+        "category": "Burger"
+      },
+      {
+        "id": 8,
+        "name": "Fries Combo",
+        "price": 12.0,
+        "rating": 4.1,
+        "image": "/images/fries_combo.jpg",
+        "category": "Combo"
+      }
+    ]
+    
