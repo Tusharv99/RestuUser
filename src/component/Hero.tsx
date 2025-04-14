@@ -1,10 +1,11 @@
-import React, { useEffect, useState } from 'react';
-import { FaMapMarkerAlt, FaChevronDown } from 'react-icons/fa';
-import hero1 from '../assets/hero1.webp';
-import hero2 from '../assets/hero2.webp';
-import hero3 from '../assets/hero3.webp';
-import hero4 from '../assets/hero4.webp';
-import hero5 from '../assets/hero5.webp';
+import  { useEffect, useState } from 'react';
+import {  FaChevronDown } from 'react-icons/fa';
+// FaMapMarkerAlt
+import hero1 from '../assets/land1.png';
+import hero2 from '../assets/land2.png';
+import hero3 from '../assets/land3.png';
+import hero4 from '../assets/land4.png';
+import hero5 from '../assets/land5.webp';
 
 
 const images: string[] = [hero1, hero2, hero3, hero4, hero5];
@@ -19,27 +20,26 @@ const Hero = () => {
     return () => clearInterval(interval);
   }, []);
 
-  const [location, setLocation] = useState('Hyderabad');
-  const [showDropdown, setShowDropdown] = useState(false);
+  // const [location, setLocation] = useState('Hyderabad');
+  // const [showDropdown, setShowDropdown] = useState(false);
 
-  const handleLocationChange = (newLocation) => {
-    setLocation(newLocation);
-    setShowDropdown(false);
-  };
+  // const handleLocationChange = (newLocation) => {
+  //   setLocation(newLocation);
+  //   setShowDropdown(false);
+  // };
 
-  const cities = ['Hyderabad', 'Ahmedabad', 'Mumbai', 'Delhi', 'Bangalore'];
+  // const cities = ['Hyderabad', 'Ahmedabad', 'Mumbai', 'Delhi', 'Bangalore'];
 
   return (
-    <main className='w-full px-20 flex flex-col lg:flex-row items-center lg:justify-between lg:px-40 pt-10 lg:pt-20'>
-      {/* Left side */}
+<main className='w-full px-20 flex flex-col lg:flex-row items-center lg:justify-between lg:px-40 pt-10 lg:pt-30 sm:pt-20 md:pt-20'>
+{/* Left side */}
       <div className='text-center lg:text-left lg:w-1/2 px-4 mb-0 lg:mr-4 flex flex-col'>
-        <h1 className='font-bold text-8xl font-serif text-stroke'>Enjoy Our Delicious Meal</h1>
-        <p className='text-sm mt-2'>
-          From time to time and in times of need, before all else, in the forefront. Move forward with determination, not hesitation; face challenges boldly, even when the path is uncertain.
-        </p>
+        <h1 className='font-bold text-8xl font-serif text-orange-600'>Enjoy Our Delicious Meal</h1>
+        <p className='text-lg font-light mt-4'>
+        Indulge in exceptional flavors that satisfy every craving. Whether for comfort or celebration, our dishes are crafted to delight you in every bite.        </p>
         <div className="flex items-center justify-center w-[80%] mt-2">
           <div className="bg-white rounded-full shadow-lg flex items-center justify-between w-full">
-            <div className="relative flex items-center">
+            {/* <div className="relative flex items-center">
               <button
                 className="flex items-center gap-1 pl-4 pr-2 py-3 text-gray-700 font-medium"
                 onClick={() => setShowDropdown(!showDropdown)}
@@ -61,9 +61,9 @@ const Hero = () => {
                   ))}
                 </div>
               )}
-            </div>
+            </div> */}
 
-            <div className="flex items-center border-l border-gray-200 flex-grow">
+            {/* <div className="flex items-center border-l border-gray-200 flex-grow">
               <FaMapMarkerAlt className="text-orange-500" />
               <input
                 type="text"
@@ -74,7 +74,7 @@ const Hero = () => {
 
             <button className="bg-orange-500 hover:bg-orange-600 text-white text-sm font-medium rounded-full px-6 py-4 transition duration-200 cursor-pointer">
               Find Restaurant
-            </button>
+            </button> */}
           </div>
         </div>
       </div>

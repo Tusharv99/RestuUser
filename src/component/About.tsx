@@ -1,8 +1,11 @@
 import React from 'react'
 import food from "../assets/foodplate.png"
 
-const Food = () => {
+const About = () => {
   return (
+
+    <div className='flex items-center flex-col mt-30'>
+      <h1 className='text-stroke text-6xl font-bold font-serif text-black'>ABOUT US</h1>
     <div className="bg-white grid grid-cols-1 lg:grid-cols-2 gap-10 w-full py-10 sm:py-16 px-4 sm:px-6 md:px-12 lg:px-20 xl:px-60 mx-auto">
       
       {/* Image Section */}
@@ -17,7 +20,7 @@ const Food = () => {
         </h1>
 
         <p className='font-light text-sm sm:text-md mt-2 sm:mt-4 text-gray-600'>
-          Aliquam ullamcorper aliquet accumsan. Quisque bibendum suscipit viverra. Aliquam nec sapien luctus, scelerisque diam et, consequat purus. Fusce quis velit vel enim elementum egestas sit amet eu mauris.
+        Some padding is added to the combined layout. Every toast is supported by vitality. Let it be connected to the wise, both with hard edges and pure result. Try to be with the chosen one or yourself with balanced energy in life.
         </p>
 
         <p className='font-light text-sm sm:text-md text-gray-600'>
@@ -41,7 +44,8 @@ const Food = () => {
         </div>
       </div>
     </div>
+    </div>
   )
 }
 
-export default Food
+export default About

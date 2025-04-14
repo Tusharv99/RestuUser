@@ -1,43 +1,58 @@
-import React, { useState } from 'react';
+
+import { Link } from "react-router-dom";
 import {CiMenuBurger } from "react-icons/ci";
 import { TbLetterX } from "react-icons/tb";
 import { FiShoppingCart } from "react-icons/fi";
-
-
-
+import { useCart } from '../context/CartContext';
+import React from "react";
 
 const Navbar: React.FC = () => {
-  const [isOpen, setIsOpen] = useState(false);
+  const [isOpen, setIsOpen] = React.useState(false);
+  const { totalItems, toggleCart } = useCart();
 
   const toggleNavbar = () => {
     setIsOpen(!isOpen);
   };
 
   return (
-    <nav className=" bg-transparent shadow-md">
+    <div className="flex items-center justify-center ">
+    <nav className="w-[90%] z-50 backdrop-filter backdrop-blur-md rounded-4xl fixed top-4 border border-orange-700 ">
       <div className="max-w-7xl mx-auto px-15 sm:px-6 lg:px-8">
         <div className="flex justify-between h-16">
           {/* Logo */}
           <div className="flex items-center">
-            <div className="flex-shrink-0">
-              <div className="h-8 w-auto font-bold text-black text-2xl font-serif">RESTU</div>
-            </div>
+            <Link to="/" className="flex-shrink-0">
+              <div className="h-8 w-auto font-bold text-black text-shadow-sm text-shadow-orange-300 text-3xl font-serif">RESTU</div>
+            </Link>
           </div>
 
           {/* Desktop Navigation Items */}
           <div className="hidden md:flex items-center space-x-8">
-            <a href="#" className="text-black hover:text-gray-800 px-3 py-2 rounded-md text-xl font-medium">Home</a>
-            <a href="#" className="text-black hover:text-gray-800 px-3 py-2 rounded-md text-xl font-medium">About</a>
-            <a href="#" className="text-black hover:text-gray-800 px-3 py-2 rounded-md text-xl font-medium">Menu</a>
-            <a href="#" className="text-black hover:text-gray-800 px-3 py-2 rounded-md text-xl font-medium">Contact</a>
-            <div className="relative">
-              <FiShoppingCart className="h-6 w-6 font-bold text-xl text-black hover:text-gray-800 cursor-pointer" />
+            <Link to="/" className="text-black hover:text-gray-800 px-3 py-2 rounded-md text-xl font-medium">
+              Home
+            </Link>
+            <Link to="/about" className="text-black hover:text-gray-800 px-3 py-2 rounded-md text-xl font-medium">
+              About
+            </Link>
+            <Link to="/contact" className="text-black hover:text-gray-800 px-3 py-2 rounded-md text-xl font-medium">
+              Contact
+            </Link>
         
+            <div className="relative cursor-pointer ">
+              <FiShoppingCart 
+                className="h-6 w-6 font-bold text-xl text-black hover:text-gray-800 cursor-pointer" 
+                onClick={toggleCart}
+              />
+              {totalItems > 0 && (
+                <span className="absolute -top-2 -right-2 bg-orange-500 text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center">
+                  {totalItems}
+                </span>
+              )}
             </div>
           </div>
 
           {/* Mobile menu button */}
-          <div className="md:hidden flex items-center">
+          <div className="md:hidden flex justify-center items-center">
             <button
               onClick={toggleNavbar}
               className="inline-flex items-center justify-center p-2 rounded-md text-black hover:text-gray-800 focus:outline-none"
@@ -51,16 +66,30 @@ const Navbar: React.FC = () => {
       {/* Mobile Menu */}
       <div className={`${isOpen ? 'block' : 'hidden'} md:hidden`}>
         <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-          <a href="#" className="text-black hover:text-gray-800 block px-3 py-2 rounded-md text-base font-medium">Home</a>
-          <a href="#" className="text-black hover:text-gray-800 block px-3 py-2 rounded-md text-base font-medium">About</a>
-          <a href="#" className="text-black hover:text-gray-800 block px-3 py-2 rounded-md text-base font-medium">Menu</a>
-          <a href="#" className="text-black hover:text-gray-800 block px-3 py-2 rounded-md text-base font-medium">Contact</a>
-          <div className="flex items-center px-3 py-2">
-            <FiShoppingCart className="h-6 w-6 text-black" />
-\          </div>
+          <Link to="/" className="text-black hover:text-gray-800 block px-3 py-2 rounded-md text-base font-medium">
+            Home
+          </Link>
+          <Link to="/about" className="text-black hover:text-gray-800 block px-3 py-2 rounded-md text-base font-medium">
+            About
+          </Link>
+          <Link to="/contact" className="text-black hover:text-gray-800 block px-3 py-2 rounded-md text-base font-medium">
+            Contact
+          </Link>
+          <div className="flex items-center px-3 py-2 relative">
+            <FiShoppingCart 
+              className="h-6 w-6 text-black cursor-pointer" 
+              onClick={toggleCart}
+            />
+            {totalItems > 0 && (
+              <span className="absolute top-1 left-8 bg-orange-500 text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center">
+                {totalItems}
+              </span>
+            )}
+          </div>
         </div>
       </div>
     </nav>
+    </div>
   );
 };
 
