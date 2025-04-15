@@ -8,7 +8,7 @@ type PortionOption = {
   multiplier: number;
 };
 
-const CartPage = () => {
+const CartPage = ({ darkMode, toggleDarkMode }) => {
   const navigate = useNavigate();
   const [showPortionDropdown, setShowPortionDropdown] = useState<Record<number, boolean>>({});
   
@@ -47,6 +47,7 @@ const CartPage = () => {
   if (!isCartOpen) return null;
 
   return (
+    <div className={`${darkMode && "dark" }`}>
     <div className="fixed inset-0 z-50 overflow-y-auto">
       <div className="flex items-center justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
         {/* Background overlay */}
@@ -58,10 +59,10 @@ const CartPage = () => {
         </div>
 
         {/* Cart content - Fixed height container */}
-        <div className="inline-block align-bottom bg-white rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full">
-          <div className="bg-white px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
+        <div className="inline-block align-bottom  rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full">
+          <div className="bg-white dark:bg-neutral-900 px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
             <div className="flex justify-between items-center mb-4">
-              <h3 className="text-2xl font-bold text-gray-900">Your Cart</h3>
+              <h3 className="text-2xl font-bold text-gray-900 dark:text-white">Your Cart</h3>
               <button 
                 onClick={toggleCart}
                 className="text-gray-400 hover:text-gray-500"
@@ -75,8 +76,8 @@ const CartPage = () => {
               {cartItems.length === 0 ? (
                 <div className="flex-grow flex items-center justify-center py-8">
                   <div className="text-center">
-                    <p className="text-gray-500 mb-2">Your cart is empty</p>
-                    <p className="text-gray-400 text-sm">Add items to get started</p>
+                    <p className="text-gray-500 mb-2 dark:text-white">Your cart is empty</p>
+                    <p className="text-gray-400 text-sm dark:text-white">Add items to get started</p>
                   </div>
                 </div>
               ) : (
@@ -93,8 +94,8 @@ const CartPage = () => {
                               className="w-16 h-16 object-cover rounded-md mr-4"
                             />
                             <div>
-                              <h4 className="font-medium text-gray-900">{item.name}</h4>
-                              <p className="text-orange-500 font-semibold">₹{item.price.toFixed(2)}</p>
+                              <h4 className="font-medium text-gray-900 dark:text-white">{item.name}</h4>
+                              <p className="text-orange-500 font-semibold dark:text-orange-200">₹{item.price.toFixed(2)}</p>
                               
                               {/* portion  dropdown */}
                               <div className="relative mt-1">
@@ -133,14 +134,14 @@ const CartPage = () => {
                           <div className="flex items-center">
                             <button 
                               onClick={() => updateQuantity(item.id, item.quantity - 1)}
-                              className="p-1 text-gray-500 hover:text-orange-500"
+                              className="p-1 text-gray-500 hover:text-orange-500 dark:text-white"
                             >
                               <FiMinus />
                             </button>
-                            <span className="mx-2 w-8 text-center">{item.quantity}</span>
+                            <span className="mx-2 w-8 text-center dark:text-white">{item.quantity}</span>
                             <button 
                               onClick={() => updateQuantity(item.id, item.quantity + 1)}
-                              className="p-1 text-gray-500 hover:text-orange-500"
+                              className="p-1 text-gray-500 hover:text-orange-500 dark:text-white"
                             >
                               <FiPlus />
                             </button>
@@ -162,8 +163,8 @@ const CartPage = () => {
             {/* Fixed bottom area for total and checkout button - always shown */}
             <div className="border-t pt-4 mt-4">
               <div className="flex justify-between text-lg font-bold">
-                <span>Total:</span>
-                <span>₹{totalPrice.toFixed(2)}</span>
+                <span className='text-black dark:text-white'>Total:</span>
+                <span className='text-black dark:text-white'>₹{totalPrice.toFixed(2)}</span>
               </div>
               <button 
                 onClick={() => {
@@ -183,6 +184,7 @@ const CartPage = () => {
           </div>
         </div>
       </div>
+    </div>
     </div>
   );
 };

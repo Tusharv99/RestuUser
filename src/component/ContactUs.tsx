@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { MessageCircle, Mail, Phone, Linkedin, Instagram, Youtube, Send } from "lucide-react";
 
-const ContactUs = () => {
+const ContactUs = ({ darkMode, toggleDarkMode }) => {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -20,17 +20,15 @@ const ContactUs = () => {
   };
 
   return (
-    <div className="bg-white pt-20">
+    <div className={`${darkMode && "dark" }`}>
+    <div className="bg-white dark:bg-slate-900 pb-8 pt-20">
       <div className="max-w-6xl mx-auto px-4">
         {/* Header */}
         <div className="relative mb-6 w-full h-[100px] sm:h-[150px] flex items-center justify-center overflow-hidden">
-  {/* Background Image */}
 
-
-  {/* Overlay Text */}
   <div className="relative z-10 text-center px-4">
-    <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">Contact Us</h1>
-    <p className="text-gray-600 max-w-xl mx-auto">
+    <h1 className="text-4xl md:text-5xl font-bold text-black dark:text-white mb-4">Contact Us</h1>
+    <p className="text-gray-600 dark:text-gray-200 max-w-xl mx-auto">
       We'd love to hear from you. Fill out the form below or reach out through any of our channels.
     </p>
   </div>
@@ -39,7 +37,7 @@ const ContactUs = () => {
         {/* Contact Container */}
         <div className="flex flex-col lg:flex-row gap-10 shadow-lg rounded-2xl overflow-hidden">
           {/* Contact Info Panel */}
-          <div className="lg:w-2/5 bg-gray-900 text-white p-8 lg:p-12">
+          <div className="lg:w-2/5 bg-black text-white p-8 lg:p-12">
             <div className="h-full flex flex-col">
               <h3 className="text-2xl font-semibold mb-8">Let's talk</h3>
               
@@ -96,11 +94,11 @@ const ContactUs = () => {
           </div>
           
           {/* Contact Form */}
-          <div className="lg:w-3/5 bg-white p-8 lg:p-12">
+          <div className="lg:w-3/5 bg-white dark:bg-slate-900 p-8 lg:p-12">
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1" htmlFor="name">
+                  <label className="block text-sm font-medium text-gray-700 dark:text-white mb-1" htmlFor="name">
                     Name
                   </label>
                   <input
@@ -109,13 +107,13 @@ const ContactUs = () => {
                     type="text"
                     value={formData.name}
                     onChange={handleChange}
-                    className="w-full p-3 text-gray-900 border border-gray-200 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent transition"
+                    className="w-full p-3 text-gray-900 dark:text-gray-300 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent transition"
                     placeholder="Your full name"
                     required
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1" htmlFor="email">
+                  <label className="block text-sm font-medium text-gray-700 mb-1 dark:text-white" htmlFor="email">
                     Email
                   </label>
                   <input
@@ -124,7 +122,7 @@ const ContactUs = () => {
                     type="email"
                     value={formData.email}
                     onChange={handleChange}
-                    className="w-full p-3 text-gray-900 border border-gray-200 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent transition"
+                    className="w-full p-3 text-gray-900 dark:text-gray-300 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent transition"
                     placeholder="your@email.com"
                     required
                   />
@@ -132,7 +130,7 @@ const ContactUs = () => {
               </div>
               
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1" htmlFor="subject">
+                <label className="block text-sm font-medium text-gray-700 mb-1 dark:text-white" htmlFor="subject">
                   Subject
                 </label>
                 <input
@@ -141,14 +139,14 @@ const ContactUs = () => {
                   type="text"
                   value={formData.subject}
                   onChange={handleChange}
-                  className="w-full p-3 text-gray-900 border border-gray-200 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent transition"
+                  className="w-full p-3 text-gray-900 dark:text-gray-300 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent transition"
                   placeholder="How can we help you?"
                   required
                 />
               </div>
               
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1" htmlFor="message">
+                <label className="block text-sm font-medium text-gray-700 mb-1 dark:text-white" htmlFor="message">
                   Message
                 </label>
                 <textarea
@@ -157,7 +155,7 @@ const ContactUs = () => {
                   value={formData.message}
                   onChange={handleChange}
                   rows={6}
-                  className="w-full p-3 text-gray-900 border border-gray-200 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent transition"
+                  className="w-full p-3 text-gray-900 dark:text-gray-300 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent transition"
                   placeholder="Tell us more about your inquiry..."
                   required
                 ></textarea>
@@ -174,6 +172,7 @@ const ContactUs = () => {
           </div>
         </div>
       </div>
+    </div>
     </div>
   );
 };

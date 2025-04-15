@@ -10,7 +10,7 @@ import hero5 from '../assets/land5.webp';
 
 const images: string[] = [hero1, hero2, hero3, hero4, hero5];
 
-const Hero = () => {
+const Hero = ({ darkMode, toggleDarkMode }) => {
   const [img, setImg] = useState<number>(0);
 
   useEffect(() => {
@@ -31,7 +31,8 @@ const Hero = () => {
   // const cities = ['Hyderabad', 'Ahmedabad', 'Mumbai', 'Delhi', 'Bangalore'];
 
   return (
-<main className='w-full px-20 flex flex-col lg:flex-row items-center lg:justify-between lg:px-40 pt-10 lg:pt-30 sm:pt-20 md:pt-20'>
+    <div className={`${darkMode && "dark" }`}>
+<main className='bg-white dark:bg-slate-900 w-full px-20 flex flex-col lg:flex-row items-center lg:justify-between lg:px-40 pt-10 lg:pt-30 sm:pt-20 md:pt-20'>
 {/* Left side */}
       <div className='text-center lg:text-left lg:w-1/2 px-4 mb-0 lg:mr-4 flex flex-col'>
         <h1 className='font-bold text-8xl font-serif text-orange-600'>Enjoy Our Delicious Meal</h1>
@@ -91,6 +92,7 @@ const Hero = () => {
       </div>
 
     </main>
+    </div>
   );
 };
 
