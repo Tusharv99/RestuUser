@@ -23,6 +23,8 @@ interface CartContextType {
   totalPrice: number;
   isCartOpen: boolean;
   toggleCart: () => void;
+  isCartLoading:boolean
+
 }
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
@@ -30,6 +32,9 @@ const CartContext = createContext<CartContextType | undefined>(undefined);
 export const CartProvider = ({ children }: { children: ReactNode }) => {
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
+  const [isCartLoading, setIsCartLoading] = useState(false);
+
+
 
   // Load cart from localStorage when the component mounts
   useEffect(() => {
@@ -101,7 +106,13 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
   const totalPrice = cartItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
 
   const toggleCart = () => {
+    setIsCartLoading(true); // Start loading
     setIsCartOpen(!isCartOpen);
+    
+    // Simulate loading delay (or replace with actual async operation)
+    setTimeout(() => {
+      setIsCartLoading(false); // End loading
+    }, 300); // Adjust time as needed
   };
 
   return (
@@ -114,7 +125,8 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
       totalItems, 
       totalPrice,
       isCartOpen,
-      toggleCart
+      toggleCart,
+      isCartLoading
     }}>
       {children}
     </CartContext.Provider>

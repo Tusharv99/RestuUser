@@ -4,9 +4,9 @@ import food from "../assets/foodplate.png"
 const About = ({ darkMode, toggleDarkMode }) => {
   return (
     <div className={`${darkMode && "dark" }`}>
-    <main className='bg-white dark:bg-slate-900 flex items-center flex-col pt-45 '>
+    <main className='bg-white dark:bg-neutral-900 flex items-center flex-col pt-45 '>
       <h1 className='text-stroke text-6xl font-bold font-serif text-black dark:text-white'>ABOUT US</h1>
-    <div className="bg-white dark:bg-slate-900  grid grid-cols-1 lg:grid-cols-2 gap-10 w-full py-10 sm:py-16 px-4 sm:px-6 md:px-12 lg:px-20 xl:px-60 mx-auto">
+    <div className="bg-white dark:bg-neutral-900  grid grid-cols-1 lg:grid-cols-2 gap-10 w-full py-10 sm:py-16 px-4 sm:px-6 md:px-12 lg:px-20 xl:px-60 mx-auto">
       
       {/* Image Section */}
       <div className="flex items-center justify-center">

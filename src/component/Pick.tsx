@@ -10,7 +10,7 @@ const CategoryButton = ({ label, active, onClick }: { label: string; active: boo
     <button
       className={`flex items-center gap-3 px-4 py-3 rounded-full transition-all text-lg w-full cursor-pointer ${
         active 
-          ? "bg-white text-orange-500 dark:bg-slate-600 dark:text-orange-400 font-bold shadow-[0px_0px_48px_-7px_rgba(0,_0,_0,_0.1)]" 
+          ? "bg-white text-orange-500 dark:bg-neutral-500 dark:text-orange-400 font-bold shadow-[0px_0px_48px_-7px_rgba(0,_0,_0,_0.1)]" 
           : "bg-transparent  text-black dark:text-white"
       }`}
       onClick={onClick}
@@ -72,7 +72,7 @@ const FoodCard = ({
    };
  
   return (
-    <div className="bg-white dark:bg-black rounded-xl shadow-md ml-5 pb-4 hover:shadow-lg hover:scale-105 transition-all duration-200 h-full w-[75%]">
+    <div className="bg-white dark:bg-neutral-700 rounded-xl shadow-md ml-5 pb-4 hover:shadow-lg hover:scale-105 transition-all duration-200 h-full w-[75%]">
           <img
             src={food.image}
             alt={food.name}
@@ -113,7 +113,7 @@ const QuickPickFood = () => {
   const filteredItems = foodData.filter((item) => item.category === selectedCategory);
 
   return (
-    <div className="bg-gray-100/60 dark:bg-slate-900 w-full   py-20 sm:py-26 px-4 sm:px-4 md:px-8 lg:px-10 xl:px-20 mx-auto">
+    <div className="bg-gray-100/60 dark:bg-neutral-900 w-full   py-20 sm:py-26 px-4 sm:px-4 md:px-8 lg:px-10 xl:px-20 mx-auto">
       <div className="container mx-auto flex flex-col md:flex-row gap-6 sm:gap-8">
         {/* Left Side Category Buttons */}
         <div className="w-full md:w-1/4">

@@ -15,7 +15,7 @@ interface Props {
 
 const Navbar: React.FC<Props> = ({ darkMode, toggleDarkMode }) => {
   const [isOpen, setIsOpen] = React.useState(false);
-  const { totalItems, toggleCart } = useCart();
+  const { totalItems, toggleCart ,isCartLoading } = useCart();
   
 
   const toggleNavbar = () => {
@@ -24,8 +24,13 @@ const Navbar: React.FC<Props> = ({ darkMode, toggleDarkMode }) => {
 
   return (
     <div className={`${darkMode && "dark" }`}>
+     
+      <button className=" bottom-5 right-5 fixed flex items-center justify-center cursor-pointer text-2xl dark:text-white bg-neutral-100 border border-orange-800 dark:border-orange-300 dark:bg-neutral-800 p-4 rounded-full mx-2" onClick={toggleDarkMode}>
+              {darkMode ? <FaSun /> : <FaMoon />}
+     </button>
+  
     <div className="flex items-center justify-center ">
-    <nav className="w-[90%] z-50 backdrop-filter backdrop-blur-md rounded-4xl fixed top-4 border border-orange-700 bg-white dark:bg-slate-900 dark:border-orange-400">
+    <nav className="w-[88%] z-50 backdrop-filter backdrop-blur-md rounded-4xl fixed top-4 border border-orange-700  dark:border-orange-400">
       <div className="max-w-7xl mx-auto px-15 sm:px-6 lg:px-8">
         <div className="flex justify-between h-16">
           {/* Logo */}
@@ -47,21 +52,27 @@ const Navbar: React.FC<Props> = ({ darkMode, toggleDarkMode }) => {
               Contact
             </Link>
         
-            <div className="relative cursor-pointer ">
-              <FiShoppingCart 
-                className="h-6 w-6 font-bold text-xl text-black dark:text-white hover:text-gray-800 dark:hover:text-gray-300 cursor-pointer" 
-                onClick={toggleCart}
-              />
-              {totalItems > 0 && (
-                <span className="absolute -top-2 -right-2 bg-orange-500 text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center">
-                  {totalItems}
-                </span>
-              )}
-            </div>
+            <div className="relative cursor-pointer">
+        {isCartLoading ? (
+          <div className="h-6 w-6 flex items-center justify-center">
+            <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-orange-500"></div>
+          </div>
+        ) : (
+          <>
+            <FiShoppingCart 
+              className="h-6 w-6 font-bold text-xl text-black dark:text-white hover:text-gray-800 dark:hover:text-gray-300 cursor-pointer" 
+              onClick={toggleCart}
+            />
+            {totalItems > 0 && (
+              <span className="absolute -top-2 -right-2 bg-orange-500 text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center">
+                {totalItems}
+              </span>
+            )}
+          </>
+        )}
+      </div>
 
-            <button className="flex items-center justify-center cursor-pointer bg-gray-200 p-2 rounded-full mx-2" onClick={toggleDarkMode}>
-              {darkMode ? <FaSun /> : <FaMoon />}
-            </button>
+            
           </div>
 
           {/* Mobile menu button */}

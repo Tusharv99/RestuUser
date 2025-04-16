@@ -32,7 +32,7 @@ const Hero = ({ darkMode, toggleDarkMode }) => {
 
   return (
     <div className={`${darkMode && "dark" }`}>
-<main className='bg-white dark:bg-slate-900 w-full px-20 flex flex-col lg:flex-row items-center lg:justify-between lg:px-40 pt-10 lg:pt-30 sm:pt-20 md:pt-20'>
+<main className='bg-white dark:bg-neutral-900 w-full px-20 flex flex-col lg:flex-row items-center lg:justify-between lg:px-40 pt-10 lg:pt-30 sm:pt-20 md:pt-20'>
 {/* Left side */}
       <div className='text-center lg:text-left lg:w-1/2 px-4 mb-0 lg:mr-4 flex flex-col'>
         <h1 className='font-bold text-8xl font-serif text-orange-600'>Enjoy Our Delicious Meal</h1>

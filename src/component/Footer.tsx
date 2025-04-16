@@ -6,7 +6,7 @@ import { Link } from "react-router-dom";
 const Footer = ({ darkMode, toggleDarkMode }) => {
   return (
     <div className={`${darkMode && "dark" }`}>
-    <footer className="bg-gray-900 text-white py-8 px-4 sm:px-10 dark:border-t dark:border-t-orange-300">
+    <footer className="bg-neutral-900 text-white py-8 px-4 sm:px-10 dark:border-t dark:border-t-orange-300">
       <div className="max-w-7xl mx-auto grid gap-8 sm:grid-cols-2 md:grid-cols-4">
 
         {/* Logo */}
