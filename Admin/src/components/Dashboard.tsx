@@ -33,11 +33,7 @@ export const Dashboard = () => {
           </div>
         </div>
 
-        {/* Add Item Form below statistics */}
-        {/* <div className="bg-white p-6 rounded-xl shadow-md mb-8">
-          <h2 className="text-xl font-semibold mb-4 text-gray-800">Add New Menu Item</h2>
-          <AddItemForm />
-        </div> */}
+      
       </div>
     </div>
   );
