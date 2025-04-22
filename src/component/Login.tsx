@@ -21,8 +21,9 @@ import login from "../assets/login.png"
 
 export type UserType = "admin" | "customer";
 
-export function Login({ darkMode, toggleDarkMode }) {
-  // User type selection state
+export function Login({ darkMode }: { 
+  darkMode: boolean; 
+})  {
   const [userType, setUserType] = useState<UserType>("customer");
 
   // Login form state

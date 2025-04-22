@@ -45,108 +45,113 @@ export const Menu = ({ darkMode, foodData }: MenuProps) => {
 
   return (
     <div className={`${darkMode && "dark"}`}>
-      <div className="bg-[var(--bg-light)] dark:bg-[var(--bg-dark)] pb-6 xs:pb-8 sm:pb-10 pt-20 xs:pt-20 sm:pt-24 min-h-screen">
-        <div className="max-w-full mx-auto px-4 xs:px-5 sm:px-6 md:px-8 lg:px-10">
-          <div className="relative mb-4 xs:mb-5 sm:mb-6 w-full flex items-center justify-center overflow-hidden">
-            <div className="relative z-10 text-center px-2 xs:px-4">
-              <h1 className="text-stroke text-4xl xs:text-5xl sm:text-6xl font-bold font-serif text-[var(--text-light)] dark:text-[var(--text-dark)]">
+      <div className="bg-[var(--bg-light)] dark:bg-[var(--bg-dark)] pb-4 sm:pb-6 md:pb-8 lg:pb-10 pt-20 sm:pt-20 md:pt-24 min-h-screen">
+        <div className="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8">
+          {/* Header Section */}
+          <div className="relative mb-3 sm:mb-4 md:mb-6 w-full flex items-center justify-center overflow-hidden">
+            <div className="relative z-10 text-center px-2 sm:px-4">
+              <h1 className="text-stroke text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold font-serif text-[var(--text-light)] dark:text-[var(--text-dark)]">
                 OUR MENU
               </h1>
-              <div className="w-50 h-1 bg-orange-400 mx-auto my-4"></div>
-              <p className="text-[var(--text-secondary)] dark:text-[var(--darkgray-2)] max-w-md xs:max-w-lg sm:max-w-xl mx-auto text-xs sm:text-sm xs:text-base mt-2 xs:mt-3">
+              <div className="w-32 sm:w-40 md:w-48 h-1 bg-orange-400 mx-auto my-2 sm:my-3 md:my-4"></div>
+              <p className="text-[var(--text-secondary)] dark:text-[var(--darkgray-2)] max-w-xs sm:max-w-md md:max-w-lg lg:max-w-xl mx-auto text-xs sm:text-sm md:text-base mt-2">
                 Explore our delectable menu, crafted to satisfy every craving.
               </p>
             </div>
           </div>
           
-          <div className="flex flex-col md:flex-row gap-6 px-30">
-            <div className="w-full md:w-1/4">
-              <div className="bg-[var(--card-bg-light)] dark:bg-[var(--card-bg-dark)] rounded-lg p-4 outline-2 outline-offset-2 outline-dashed ">
-                <div className='bg-orange-500 mb-4 px-4 py-2 rounded-2xl flex  items-center justify-center'>
-                <h2 className="font-bold text-lg  text-[var(--text-light)] dark:text-[var(--text-dark)]">Our Food Categories</h2>
+          {/* Main Content Area */}
+          <div className="flex flex-col md:flex-row gap-4 lg:gap-6">
+            {/* Categories Sidebar */}
+            <div className="w-full md:w-1/4 md:sticky md:top-24">
+              <div className="bg-[var(--card-bg-light)] dark:bg-[var(--card-bg-dark)] rounded-lg p-3 sm:p-4 outline-1 sm:outline-2 outline-offset-2 outline-dashed">
+                <div className='bg-orange-500 mb-3 sm:mb-4 px-2 sm:px-4 py-2 rounded-xl sm:rounded-2xl flex items-center justify-center'>
+                  <h2 className="font-bold text-base sm:text-lg text-[var(--text-light)] dark:text-[var(--text-dark)]">Our Food Categories</h2>
                 </div>
-                <ul className="">
+                <ul className="flex flex-row md:flex-col flex-wrap gap-1">
                   {categories.map(category => (
-                    <li key={category}>
-                      <button
-                        onClick={() => {
-                          setSelectedCategory(category);
-                          setCurrentPage(1);
-                        }}
-                        className={`w-full text-left px-3 py-2 flex items-center gap-4 rounded-md  transition-all  cursor-pointer ${
-                          selectedCategory === category 
-                            ? ' text-orange-500 text-2xl' 
-                            : 'text-[var(--text-secondary)] dark:text-[var(--text-secondary)]]'
-                        }`}
-                      >
-                        <FaAngleRight/>{category}
-                      </button>
+                    <li key={category} className="w-auto md:w-full">
+                     
+                  <button
+                    onClick={() => {
+                      setSelectedCategory(category);
+                      setCurrentPage(1);
+                    }}
+                    className={`w-full text-left px-2 sm:px-3 py-1 sm:py-2 flex items-center gap-2 sm:gap-4 rounded-md  transition-all  cursor-pointer ${
+                      selectedCategory === category 
+                        ? 'text-orange-500 text-xl sm:text-2xl' 
+                        : 'text-[var(--text-secondary)] dark:text-[var(--text-secondary)] text-sm sm:text-base'
+                    }`}
+                  >
+                    <FaAngleRight className={`flex-shrink-0 ${selectedCategory === category ? 'text-xl sm:text-2xl' : ''}`} />
+                    <span className="truncate">{category}</span>
+                  </button>
                     </li>
                   ))}
                 </ul>
               </div>
             </div>
 
+            {/* Menu Items Section */}
             <div className="w-full md:w-3/4">
-              <h2 className="text-2xl font-semibold mb-4 mt-4 text-center text-[var(--text-light)] dark:text-[var(--text-dark)]">
+              <h2 className="text-xl sm:text-2xl font-semibold mb-3 md:mb-4 mt-4 text-center md:text-end md:pr-10 text-[var(--text-light)] dark:text-[var(--text-dark)]">
                 {selectedCategory}
               </h2>
               
               {filteredItems.length === 0 ? (
-                <p className="text-[var(--text-secondary)] dark:text-[var(--darkgray-2)]">
+                <p className="text-[var(--text-secondary)] dark:text-[var(--darkgray-2)] text-center">
                   No items found in this category.
                 </p>
               ) : (
                 <>
-             
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {paginatedItems.map(item => (
-                     <Link to={`/item/${item.id}`} key={item.id} className="block">
-                      <div 
-                        key={item.id} 
-                        className="bg-[var(--card-bg)] dark:bg-[var(--card-bg)] rounded-lg overflow-hidden  shadow-md hover:shadow-[0px_0px_26px_0px_rgba(149,_157,_165,_0.2)] dark:shadow-[0px_0px_26px_0px_rgba(149,_157,_165,_0.2)]"
-                      >
-                        <div className="flex">
-                          <div className="w-1/3">
-                            <img 
-                              src={item.image} 
-                              alt={item.name} 
-                              className="w-full h-full object-cover"
-                            />
-                          </div>
-                          
-                          <div className="w-2/3 p-4">
-                            <div className="flex justify-between items-start">
-                              <h3 className="font-bold text-lg text-[var(--text-light)] dark:text-[var(--text-dark)]">
-                                {item.name}
-                              </h3>
-                              <span className="text-[var(--accent-color)] dark:text-[var(--accent-dark)]  font-bold">
-                                ₹{item.price}
-                              </span>
+                
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+                    {paginatedItems.map(item => (
+                      <Link to={`/item/${item.id}`} key={item.id} className="block">
+                        <div 
+                          className="bg-[var(--card-bg)] dark:bg-[var(--card-bg)] rounded-lg overflow-hidden shadow-md hover:shadow-lg transition-shadow duration-300"
+                        >
+                          <div className="flex">
+                            <div className="w-1/3 h-auto">
+                              <img 
+                                src={item.image} 
+                                alt={item.name} 
+                                className="w-full h-full object-cover"
+                              />
                             </div>
                             
-                            <div className="flex items-center mt-1">
-                              <span className=" text-[var(--accent-color)] dark:text-[var(--accent-dark)]"><CiStar/></span>
-                              <span className="ml-1 text-sm  text-[var(--text-light)] dark:text-[var(--text-dark)]">
-                                {item.rating}
-                              </span>
+                            <div className="w-2/3 p-2 sm:p-3 md:p-4">
+                              <div className="flex justify-between items-start">
+                                <h3 className="font-bold text-sm sm:text-base md:text-lg text-[var(--text-light)] dark:text-[var(--text-dark)] line-clamp-1">
+                                  {item.name}
+                                </h3>
+                                <span className="text-[var(--accent-color)] dark:text-[var(--accent-dark)] font-bold text-sm sm:text-base ml-2 flex-shrink-0">
+                                  ₹{item.price}
+                                </span>
+                              </div>
+                              
+                              <div className="flex items-center mt-1">
+                                <span className="text-[var(--accent-color)] dark:text-[var(--accent-dark)]"><CiStar size={16}/></span>
+                                <span className="ml-1 text-xs sm:text-sm text-[var(--text-light)] dark:text-[var(--text-dark)]">
+                                  {item.rating}
+                                </span>
+                              </div>
+                              
+                              <p className="text-xs sm:text-sm text-[var(--text-light)] dark:text-[var(--darkgray)] mt-1 sm:mt-2 line-clamp-2">
+                                {item.description}
+                              </p>
                             </div>
-                            
-                            <p className="text-sm text-[var(--text-light)] dark:text-[var(--darkgray)] mt-2 line-clamp-2">
-                              {item.description}
-                            </p>
                           </div>
                         </div>
-                      </div>
-                        </Link>
+                      </Link>
                     ))}
                   </div>
                   
-
+                  {/* Pagination */}
                   {totalPages > 1 && (
-                    <div className="mt-6">
+                    <div className="mt-4 sm:mt-6 overflow-x-auto">
                       <Pagination>
-                        <PaginationContent className='text-[var(--text-light)] dark:text-[var(--text-dark)] '>
+                        <PaginationContent className='text-[var(--text-light)] dark:text-[var(--text-dark)] text-xs sm:text-sm'>
                           <PaginationItem>
                             <PaginationPrevious 
                               onClick={() => handlePageChange(currentPage - 1)}
@@ -160,7 +165,7 @@ export const Menu = ({ darkMode, foodData }: MenuProps) => {
                               <PaginationLink
                                 isActive={page === currentPage}
                                 onClick={() => handlePageChange(page)}
-                                 className='cursor-pointer'
+                                className='cursor-pointer'
                               >
                                 {page}
                               </PaginationLink>
@@ -171,7 +176,7 @@ export const Menu = ({ darkMode, foodData }: MenuProps) => {
                             <PaginationNext 
                               onClick={() => handlePageChange(currentPage + 1)}
                               disabled={currentPage === totalPages}
-                               className='cursor-pointer'
+                              className='cursor-pointer'
                             />
                           </PaginationItem>
                         </PaginationContent>

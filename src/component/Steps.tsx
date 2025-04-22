@@ -6,7 +6,9 @@ import step4 from "../assets/step4.webp"
 
 
 
-const Steps = ({ darkMode, toggleDarkMode }) => {
+const Steps = ({ darkMode }: { 
+  darkMode: boolean; 
+})  => {
   return (
     <div className={`${darkMode && "dark"}`}>
       <div className='bg-[var(--bg-light)] dark:bg-[var(--bg-dark)] w-full px-4 xs:px-6 sm:px-10 md:px-16 lg:px-20 xl:px-40 pt-6 sm:pt-10 md:pt-16 lg:pt-20 xl:pt-30'>

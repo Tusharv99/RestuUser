@@ -15,10 +15,9 @@ import {
   CarouselPrevious,
 } from "../components/ui/carousel";
 
-const Item = ({ darkMode , }: { 
+const Item = ({ darkMode }: { 
   darkMode: boolean; 
-  toggleDarkMode: () => void 
-}) => {
+})  => {
   const { id } = useParams();
   const navigate = useNavigate();
   const { addToCart, cartItems, updateQuantity } = useCart();

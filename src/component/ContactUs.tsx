@@ -15,7 +15,11 @@ const formSchema = z.object({
   subject: z.string().min(1, "Subject is required")
 });
 
-const ContactUs = ({ darkMode}) => {
+const ContactUs = ({ darkMode }: { 
+  darkMode: boolean; 
+}) => {
+
+  
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {

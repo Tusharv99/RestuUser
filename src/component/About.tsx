@@ -7,7 +7,9 @@ import sign from "../assets/sign.png"
 import { CiCircleCheck } from "react-icons/ci";
 
 
-const About = ({ darkMode }) => {
+const About = ({ darkMode }: { 
+  darkMode: boolean; 
+})  => {
   return (
     <div className={`${darkMode && "dark" }`}>
       <main className='bg-[var(--bg-light)] dark:bg-[var(--bg-dark)] flex flex-col items-center'>

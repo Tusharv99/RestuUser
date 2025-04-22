@@ -1,6 +1,4 @@
 import  { useEffect, useState } from 'react';
-import {  FaChevronDown } from 'react-icons/fa';
-// FaMapMarkerAlt
 import hero1 from '../assets/land1.png';
 import hero2 from '../assets/land2.png';
 import hero3 from '../assets/land3.png';
@@ -9,7 +7,9 @@ import hero5 from '../assets/land5.webp';
 
 
 const images: string[] = [hero1, hero2, hero3, hero4, hero5];
-const Hero = ({ darkMode}) => {
+const Hero = ({ darkMode }: { 
+  darkMode: boolean; 
+})  => {
   const [img, setImg] = useState<number>(0);
 
   useEffect(() => {

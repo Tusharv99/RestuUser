@@ -58,7 +58,9 @@ const formSchema = z.object({
   }
 })
 
-const CheckoutPage = ({ darkMode, toggleDarkMode }) => {
+const CheckoutPage = ({ darkMode }: { 
+  darkMode: boolean; 
+})  => {
   const { cartItems, totalPrice } = useCart();
   const { totalItems, toggleCart } = useCart();
   
