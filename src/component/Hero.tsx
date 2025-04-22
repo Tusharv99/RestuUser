@@ -9,8 +9,7 @@ import hero5 from '../assets/land5.webp';
 
 
 const images: string[] = [hero1, hero2, hero3, hero4, hero5];
-
-const Hero = ({ darkMode, toggleDarkMode }) => {
+const Hero = ({ darkMode}) => {
   const [img, setImg] = useState<number>(0);
 
   useEffect(() => {
@@ -20,80 +19,31 @@ const Hero = ({ darkMode, toggleDarkMode }) => {
     return () => clearInterval(interval);
   }, []);
 
-  // const [location, setLocation] = useState('Hyderabad');
-  // const [showDropdown, setShowDropdown] = useState(false);
-
-  // const handleLocationChange = (newLocation) => {
-  //   setLocation(newLocation);
-  //   setShowDropdown(false);
-  // };
-
-  // const cities = ['Hyderabad', 'Ahmedabad', 'Mumbai', 'Delhi', 'Bangalore'];
-
   return (
-    <div className={`${darkMode && "dark" }`}>
-<main className='bg-white dark:bg-neutral-900 w-full px-20 flex flex-col lg:flex-row items-center lg:justify-between lg:px-40 pt-10 lg:pt-30 sm:pt-20 md:pt-20'>
-{/* Left side */}
-      <div className='text-center lg:text-left lg:w-1/2 px-4 mb-0 lg:mr-4 flex flex-col'>
-        <h1 className='font-bold text-8xl font-serif text-orange-600'>Enjoy Our Delicious Meal</h1>
-        <p className='text-lg font-light mt-4'>
-        Indulge in exceptional flavors that satisfy every craving. Whether for comfort or celebration, our dishes are crafted to delight you in every bite.        </p>
-        <div className="flex items-center justify-center w-[80%] mt-2">
-          <div className="bg-white rounded-full shadow-lg flex items-center justify-between w-full">
-            {/* <div className="relative flex items-center">
-              <button
-                className="flex items-center gap-1 pl-4 pr-2 py-3 text-gray-700 font-medium"
-                onClick={() => setShowDropdown(!showDropdown)}
-              >
-                <span>{location}</span>
-                <FaChevronDown className="text-gray-500 ml-1" />
-              </button>
+    <div className={`${darkMode && "dark"}`}>
+      <main className='bg-[var(--bg-light)] dark:bg-[var(--bg-dark)] w-full px-4 xs:px-6 sm:px-10 md:px-16 lg:px-20 xl:px-40 pt-20 sm:pt-20 md:pt-23 lg:pt-26 xl:pt-36 flex flex-col lg:flex-row items-center justify-between'>
+        {/* Left side */}
+        <div className='text-center lg:text-left lg:w-1/2 px-2 xs:px-4 mb-4 lg:mb-0 lg:mr-4 flex flex-col'>
+          <h1 className='font-bold text-shadow-md text-shadow-orange-300 text-4xl xs:text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-serif text-[var(--accent-color)]'>
+            Enjoy Our Delicious Meal
+          </h1>
+          <p className='text-sm xs:text-base sm:text-lg font-light mt-2 xs:mt-3 sm:mt-4 dark:text-[var(--darkgray)]'>
+            Indulge in exceptional flavors that satisfy every craving. Whether for comfort or celebration, our dishes are crafted to delight you in every bite.
+          </p>
+        </div>
 
-              {showDropdown && (
-                <div className="absolute top-12 left-0 bg-white shadow-lg rounded-lg z-10 w-48">
-                  {cities.map((city) => (
-                    <button
-                      key={city}
-                      className="block w-full text-left px-4 py-2 hover:bg-gray-100"
-                      onClick={() => handleLocationChange(city)}
-                    >
-                      {city}
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div> */}
-
-            {/* <div className="flex items-center border-l border-gray-200 flex-grow">
-              <FaMapMarkerAlt className="text-orange-500" />
-              <input
-                type="text"
-                placeholder="Drop Your Location"
-                className="text-gray-700 w-full focus:outline-none placeholder:text-sm"
-              />
-            </div>
-
-            <button className="bg-orange-500 hover:bg-orange-600 text-white text-sm font-medium rounded-full px-6 py-4 transition duration-200 cursor-pointer">
-              Find Restaurant
-            </button> */}
+        {/* Right side */}
+        <div className="flex justify-center items-center mt-4 sm:mt-6 md:mt-8 lg:mt-0">
+          <div className="h-[200px] xs:h-[250px] sm:h-[350px] md:h-[450px] lg:h-[500px] xl:h-[600px] w-full xs:w-[300px] sm:w-[400px] md:w-[500px] lg:w-[600px] xl:w-[800px] overflow-hidden p-2 xs:p-4 sm:p-6 md:p-8 lg:p-10 flex justify-center items-center">
+            <img
+              src={images[img]}
+              alt="food images"
+              className="object-contain w-full h-full transition-all ease-in duration-500"
+            />
           </div>
         </div>
-      </div>
-
-      {/* Right side */}
-      <div className="flex justify-center items-center">
-        <div className="h-[600px] w-[800px] overflow-hidden  p-10 flex justify-center items-center">
-          <img
-            src={images[img]}
-            alt="food images"
-            className="object-contain w-full h-full transition-all ease-in duration-500"
-          />
-        </div>
-      </div>
-
-    </main>
+      </main>
     </div>
   );
 };
-
-export default Hero;
+export default Hero

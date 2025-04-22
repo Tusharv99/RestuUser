@@ -77,12 +77,12 @@ export const EditItemModal = ({ item, onClose, onSave }: EditItemModalProps) => 
 
   return (
     <div className="fixed inset-0 backdrop-filter backdrop-blur-lg flex items-center justify-center p-4 z-50">
-      <div className="bg-white p-6 rounded-xl shadow-lg w-full max-w-md">
+      <div className="bg-[var(--bg-light)] p-6 rounded-xl shadow-lg w-full max-w-md">
         <div className="flex justify-between items-center mb-6">
           <h2 className="text-2xl font-bold text-gray-800">Edit Menu Item</h2>
           <button
             onClick={onClose}
-            className="text-gray-500 hover:text-gray-700 cursor-pointer"
+            className="text-gray-500 hover:text-[var(--label)] cursor-pointer"
           >
             <TbLetterX />
           </button>

@@ -25,7 +25,7 @@ export const Dashboard = () => {
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="flex justify-between items-center mb-8">
-          <h1 className="text-3xl font-bold text-gray-900">Dashboard Overview</h1>
+          <h1 className="text-3xl font-boldtext-[var(--label)]">Dashboard Overview</h1>
           <button className="bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded-lg transition-colors">
             Generate Report
           </button>
@@ -34,7 +34,7 @@ export const Dashboard = () => {
         {/* Stats Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
           {/* Total Menu Items */}
-          <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+          <div className="bg-[var(--bg-light)] p-6 rounded-xl shadow-sm border border-gray-100">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm font-medium text-gray-500">Menu Items</p>
@@ -48,7 +48,7 @@ export const Dashboard = () => {
           </div>
 
           {/* Average Price */}
-          <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+          <div className="bg-[var(--bg-light)] p-6 rounded-xl shadow-sm border border-gray-100">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm font-medium text-gray-500">Avg. Price</p>
@@ -62,7 +62,7 @@ export const Dashboard = () => {
           </div>
 
           {/* Average Rating */}
-          <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+          <div className="bg-[var(--bg-light)] p-6 rounded-xl shadow-sm border border-gray-100">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm font-medium text-gray-500">Avg. Rating</p>
@@ -88,7 +88,7 @@ export const Dashboard = () => {
           </div>
 
           {/* Preparation Time */}
-          <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+          <div className="bg-[var(--bg-light)] p-6 rounded-xl shadow-sm border border-gray-100">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm font-medium text-gray-500">Avg. Prep Time</p>
@@ -105,7 +105,7 @@ export const Dashboard = () => {
         {/* Main Content Area */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Sales Chart */}
-          <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 lg:col-span-2">
+          <div className="bg-[var(--bg-light)] p-6 rounded-xl shadow-sm border border-gray-100 lg:col-span-2">
             <div className="flex justify-between items-center mb-6">
               <h2 className="text-lg font-semibold">Weekly Sales Performance</h2>
               <select className="text-sm border border-gray-200 rounded-md px-3 py-1">
@@ -128,7 +128,7 @@ export const Dashboard = () => {
           </div>
 
           {/* Popular Items */}
-          <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+          <div className="bg-[var(--bg-light)] p-6 rounded-xl shadow-sm border border-gray-100">
             <h2 className="text-lg font-semibold mb-6">Top Rated Items</h2>
             <div className="space-y-4">
               {popularItems.map((item, index) => (
@@ -140,10 +140,10 @@ export const Dashboard = () => {
                     <h4 className="font-medium">{item.name}</h4>
                     <div className="flex items-center">
                       <FiStar size={14} className="text-yellow-400" fill="#facc15" />
-                      <span className="text-sm text-gray-600 ml-1">{item.rating?.toFixed(1) || 'N/A'}</span>
+                      <span className="text-sm dark:text-[var(--text-secondary)] ml-1">{item.rating?.toFixed(1) || 'N/A'}</span>
                     </div>
                   </div>
-                  <div className="text-orange-500 font-medium">₹{item.price.toFixed(2)}</div>
+                  <div className="text-[var(--accent-color)] font-medium">₹{item.price.toFixed(2)}</div>
                 </div>
               ))}
             </div>
@@ -153,7 +153,7 @@ export const Dashboard = () => {
         {/* Bottom Row */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
           {/* Recent Activity */}
-          <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+          <div className="bg-[var(--bg-light)] p-6 rounded-xl shadow-sm border border-gray-100">
             <h2 className="text-lg font-semibold mb-6">Recent Activity</h2>
             <div className="space-y-4">
               {[
@@ -176,7 +176,7 @@ export const Dashboard = () => {
           </div>
 
           {/* Add New Item */}
-          <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+          <div className="bg-[var(--bg-light)] p-6 rounded-xl shadow-sm border border-gray-100">
             <h2 className="text-lg font-semibold mb-6">Add New Menu Item</h2>
             
           </div>

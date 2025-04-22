@@ -118,6 +118,37 @@
     @apply bg-background text-foreground;
   }
 }
+
+:root {
+  --bg-light: #ffffff;
+  --bg-secondary: #f3f4f6;
+  --text-light: #000000;
+  --text-secondary: #1f2937;
+  --accent-color: #ff6a00;
+  --card-bg: #ffffff;
+  --card-shadow: rgba(0, 0, 0, 0.1);
+  --label: #000000;
+} 
+
+.dark {
+  --bg-dark: #171717;
+  --bg-secondary: #27272a;
+  --text-dark: #ffffff;
+  --text-secondary: #e2e2e2;
+  --accent-dark: #ff9742;
+  --card-bg: #404040;
+  --card-shadow: rgba(255, 255, 255, 0.1);
+  --darkgray:#dfdfdf;
+  --darkgray-2:rgb(255, 255, 255);
+  
+}
+
 *{
   @apply transition-colors duration-200;
  }
+
+ /* Hide the scrollbar */
+.scrollbar-hidden::-webkit-scrollbar {
+  display: none;
+}
+

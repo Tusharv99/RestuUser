@@ -1,5 +1,4 @@
 import { useRestaurant } from '../context/RestaurantContext';
-import { AddItemForm } from './AddItemForm';
 import orders from '../data/orders.json';
 import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer } from 'recharts';
 
@@ -54,8 +53,8 @@ const Card = ({ title, value, color }) => (
 );
 
 const PieChartCard = ({ title, data }) => (
-  <div className="bg-white rounded-xl shadow-md p-6">
-    <h2 className="text-lg font-semibold text-gray-700 mb-4">{title}</h2>
+  <div className="bg-[var(--bg-light)] rounded-xl shadow-md p-6">
+    <h2 className="text-lg font-semibold text-[var(--label)] mb-4">{title}</h2>
     <ResponsiveContainer width="100%" height={400}>
       <PieChart>
         <Pie

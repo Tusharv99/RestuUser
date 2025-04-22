@@ -76,7 +76,7 @@
 //   return (
 //     <form onSubmit={handleSubmit} className="space-y-4">
 //       <div>
-//         <label className="block text-sm font-medium text-gray-700 mb-1">Name *</label>
+//         <label className="block text-sm font-medium text-[var(--label)] mb-1">Name *</label>
 //         <input
 //           type="text"
 //           name="name"
@@ -89,7 +89,7 @@
 //       </div>
 
 //       <div>
-//         <label className="block text-sm font-medium text-gray-700 mb-1">Price *</label>
+//         <label className="block text-sm font-medium text-[var(--label)] mb-1">Price *</label>
 //         <div className="relative">
 //           <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-500">₹</span>
 //           <input
@@ -107,7 +107,7 @@
 //       </div>
 
 //       <div>
-//         <label className="block text-sm font-medium text-gray-700 mb-1">Rating (1-5)</label>
+//         <label className="block text-sm font-medium text-[var(--label)] mb-1">Rating (1-5)</label>
 //         <input
 //           type="number"
 //           name="rating"
@@ -122,7 +122,7 @@
 //       </div>
 
 //       <div>
-//         <label className="block text-sm font-medium text-gray-700 mb-1">Category *</label>
+//         <label className="block text-sm font-medium text-[var(--label)] mb-1">Category *</label>
 //         <select
 //           name="category"
 //           value={formData.category}
@@ -139,7 +139,7 @@
 //       </div>
 
 //       <div>
-//         <label className="block text-sm font-medium text-gray-700 mb-1">Item Image</label>
+//         <label className="block text-sm font-medium text-[var(--label)] mb-1">Item Image</label>
 //         <div className="space-y-2">
 //           <label className="flex flex-col items-center justify-center w-full p-4 border-2 border-dashed border-gray-300 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors">
 //             <div className="flex flex-col items-center justify-center">

@@ -6,11 +6,13 @@ interface CartItem {
   id: number;
   name: string;
   price: number;
+  description:string,
   originalPrice: number;
   quantity: number;
   image: string;
   portion: PortionType;
   priceMultiplier: number;
+ 
 }
 
 interface CartContextType {

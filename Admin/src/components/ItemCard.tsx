@@ -14,7 +14,7 @@
 //             return item.image ? String(item.image) : 'https://via.placeholder.com/300';
 //           };
 //   return (
-//     <div className="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300">
+//     <div className="bg-[var(--bg-light)] rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300">
 //        <div className="h-48 overflow-hidden">
 //         <img
 //           src={getImageSrc()}
@@ -30,7 +30,7 @@
 //           </span>
 //         </div>
 //         <div className="mt-2 flex justify-between items-center">
-//           <span className="text-gray-600">₹{item.price.toFixed(2)}</span>
+//           <span className="dark:text-[var(--text-secondary)]">₹{item.price.toFixed(2)}</span>
          
 //         </div>
 //         <div className="mt-4 flex space-x-2">

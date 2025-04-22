@@ -11,7 +11,7 @@ const Footer = ({ darkMode, toggleDarkMode }) => {
 
         {/* Logo */}
         <div>
-          <h2 className="text-3xl font-bold font-serif text-orange-500">RESTU</h2>
+          <h2 className="text-3xl font-bold font-serif text-[var(--accent-color)]">RESTU</h2>
           <p className="text-sm mt-2 text-gray-300">
             Eat the Best 
           </p>
@@ -21,9 +21,9 @@ const Footer = ({ darkMode, toggleDarkMode }) => {
         <div>
           <h3 className="font-semibold text-lg mb-3 text-white">Quick Links</h3>
           <ul className="space-y-2 text-gray-300">
-            <li><Link to="/" className="hover:text-orange-500">Home</Link></li>
-            <li><Link to="/about" className="hover:text-orange-500">About</Link></li>
-            <li><Link to="/contact" className="hover:text-orange-500">Contact</Link></li>
+            <li><Link to="/" className="hover:text-[var(--accent-color)]">Home</Link></li>
+            <li><Link to="/about" className="hover:text-[var(--accent-color)]">About</Link></li>
+            <li><Link to="/contact" className="hover:text-[var(--accent-color)]">Contact</Link></li>
           </ul>
         </div>
 
