@@ -129,6 +129,11 @@ const QuickPickFood = () => {
               />
             ))}
           </div>
+          <Link to="/menu">
+          <button className="bg-[var(--accent-color)] hover:bg-orange-600 transition-colors text-white py-2 text-lg items-center justify-center rounded-4xl w-full mt-6 cursor-pointer">
+            See All Items
+          </button>
+          </Link>
         </div>
 
         {/* Right Side Food Cards */}

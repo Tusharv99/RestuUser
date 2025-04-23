@@ -93,11 +93,13 @@ const CheckoutPage = ({ darkMode }: {
       <div className="bg-[var(--bg-light)] dark:bg-[var(--bg-dark)] min-h-screen py-4 xs:py-6 sm:py-8 pt-20 xs:pt-24 sm:pt-28">
         <div className="max-w-7xl mx-auto px-4 xs:px-5 sm:px-6 md:px-8 lg:px-10">
           {/* Header */}
-          <div className="flex flex-col xs:flex-row justify-between items-start xs:items-center mb-6 sm:mb-8 gap-4 xs:gap-0">
-            <h1 className="text-stroke text-4xl xs:text-5xl sm:text-6xl font-bold font-serif text-[var(--text-light)] dark:text-[var(--text-dark)]">
-              Checkout
-            </h1>
-            <Link  to="/" className="text-[var(--accent-color)] dark:text-orange-300 hover:text-orange-600 text-sm xs:text-base">
+          <div className="flex flex-col xs:flex-row justify-between items-center xs:items-center mb-6 sm:mb-8 gap-4 xs:gap-0">
+              <h1 className="text-stroke text-4xl xs:text-5xl sm:text-6xl font-bold font-serif text-[var(--text-light)] dark:text-[var(--text-dark)]">
+                Checkout 
+              </h1>
+              <div className="w-50 h-1 bg-orange-400 mx-auto "></div>
+
+            <Link  to="/menu" className="text-[var(--accent-color)] dark:text-orange-300 hover:text-orange-600 text-sm xs:text-base">
               Back to Menu
             </Link>
           </div>

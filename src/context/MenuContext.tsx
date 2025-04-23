@@ -6,6 +6,8 @@ interface MenuContextType {
   currentPage: number;
   setCurrentPage: (page: number) => void;
   itemsPerPage: number;
+  sortOption: string;
+  setSortOption: (option: string) => void;
 }
 
 const MenuContext = createContext<MenuContextType | undefined>(undefined);
@@ -15,9 +17,11 @@ interface MenuProviderProps {
 }
 
 export const MenuProvider = ({ children }: MenuProviderProps) => {
-  const [selectedCategory, setSelectedCategory] = useState<string>('Chicken');
+  // 🟢 Set default category to "All Items"
+  const [selectedCategory, setSelectedCategory] = useState<string>('All Items');
   const [currentPage, setCurrentPage] = useState<number>(1);
-  const itemsPerPage = 6;
+  const itemsPerPage = 8;
+  const [sortOption, setSortOption] = useState<string>("");
 
   return (
     <MenuContext.Provider value={{ 
@@ -25,7 +29,9 @@ export const MenuProvider = ({ children }: MenuProviderProps) => {
       setSelectedCategory,
       currentPage,
       setCurrentPage,
-      itemsPerPage
+      itemsPerPage,
+      sortOption,
+      setSortOption
     }}>
       {children}
     </MenuContext.Provider>
@@ -39,4 +45,3 @@ export const useMenu = (): MenuContextType => {
   }
   return context;
 };
-

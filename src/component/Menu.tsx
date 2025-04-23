@@ -2,10 +2,13 @@ import React from 'react'
 import { useMenu } from '../context/MenuContext'
 import { CiStar } from "react-icons/ci";
 import { FaAngleRight } from "react-icons/fa6";
+import { RxMixerHorizontal } from "react-icons/rx";
 
-import { Pagination,  PaginationContent,  PaginationItem,  PaginationLink,  PaginationNext, PaginationPrevious } from "../components/ui/pagination"
+import { Pagination,  PaginationContent,  PaginationItem,  PaginationLink,  PaginationNext, PaginationPrevious }from "../components/ui/pagination"
+
+import {DropdownMenu,DropdownMenuContent,DropdownMenuItem,DropdownMenuTrigger,} from "../components/ui/dropdown-menu"
+
 import { Link } from 'react-router-dom';
-
 
 type MenuProps = {
   darkMode: boolean;
@@ -26,16 +29,47 @@ export const Menu = ({ darkMode, foodData }: MenuProps) => {
     setSelectedCategory, 
     currentPage, 
     setCurrentPage, 
-    itemsPerPage 
+    itemsPerPage,
+    sortOption,
+    setSortOption
   } = useMenu();
 
-  const categories = [...new Set(foodData.map(item => item.category))];
-  const filteredItems = foodData.filter(item => item.category === selectedCategory);
+  const categories = ['All Items', ...new Set(foodData.map(item => item.category))];
+  
+  // Apply sorting based on selected option
+  const filteredItems = foodData
+  .filter(item => selectedCategory === 'All Items' || item.category === selectedCategory)
+  .sort((a, b) => {
+    switch (sortOption) {
+      case 'price-low-high': return a.price - b.price;
+      case 'price-high-low': return b.price - a.price;
+      case 'rating': return b.rating - a.rating;
+      default: return 0;
+    }
+  });
+
+
   const totalPages = Math.ceil(filteredItems.length / itemsPerPage);
   const paginatedItems = filteredItems.slice(
     (currentPage - 1) * itemsPerPage,
     currentPage * itemsPerPage
   );
+
+  const getPaginationRange = (current: number, total: number) => {
+    const delta = 2; // Show 2 pages before and after current
+    const range: (number | string)[] = [];
+    const left = Math.max(2, current - delta);
+    const right = Math.min(total - 1, current + delta);
+  
+    range.push(1);
+    if (left > 2) range.push('...');
+    for (let i = left; i <= right; i++) range.push(i);
+    if (right < total - 1) range.push('...');
+    if (total > 1) range.push(total);
+  
+    return range;
+  };
+  
 
   const handlePageChange = (page: number) => {
     if (page >= 1 && page <= totalPages) {
@@ -63,29 +97,28 @@ export const Menu = ({ darkMode, foodData }: MenuProps) => {
           {/* Main Content Area */}
           <div className="flex flex-col md:flex-row gap-4 lg:gap-6">
             {/* Categories Sidebar */}
-            <div className="w-full md:w-1/4 md:sticky md:top-24">
+            <div className="w-full absolute md:w-1/4 md:sticky md:top-24">
               <div className="bg-[var(--card-bg-light)] dark:bg-[var(--card-bg-dark)] rounded-lg p-3 sm:p-4 outline-1 sm:outline-2 outline-offset-2 outline-dashed">
                 <div className='bg-orange-500 mb-3 sm:mb-4 px-2 sm:px-4 py-2 rounded-xl sm:rounded-2xl flex items-center justify-center'>
-                  <h2 className="font-bold text-base sm:text-lg text-[var(--text-light)] dark:text-[var(--text-dark)]">Our Food Categories</h2>
+                  <h2 className="font-bold text-base sm:text-lg text-white">Our Food Categories</h2>
                 </div>
                 <ul className="flex flex-row md:flex-col flex-wrap gap-1">
                   {categories.map(category => (
                     <li key={category} className="w-auto md:w-full">
-                     
-                  <button
-                    onClick={() => {
-                      setSelectedCategory(category);
-                      setCurrentPage(1);
-                    }}
-                    className={`w-full text-left px-2 sm:px-3 py-1 sm:py-2 flex items-center gap-2 sm:gap-4 rounded-md  transition-all  cursor-pointer ${
-                      selectedCategory === category 
-                        ? 'text-orange-500 text-xl sm:text-2xl' 
-                        : 'text-[var(--text-secondary)] dark:text-[var(--text-secondary)] text-sm sm:text-base'
-                    }`}
-                  >
-                    <FaAngleRight className={`flex-shrink-0 ${selectedCategory === category ? 'text-xl sm:text-2xl' : ''}`} />
-                    <span className="truncate">{category}</span>
-                  </button>
+                      <button
+                        onClick={() => {
+                          setSelectedCategory(category);
+                          setCurrentPage(1);
+                        }}
+                        className={`w-full text-left px-2 sm:px-3 py-1 sm:py-2 flex items-center gap-2 sm:gap-4 rounded-md transition-all cursor-pointer ${
+                          selectedCategory === category 
+                            ? 'text-orange-500 text-xl sm:text-2xl' 
+                            : 'text-[var(--text-secondary)] dark:text-[var(--text-secondary)] text-sm sm:text-base'
+                        }`}
+                      >
+                        <FaAngleRight className={`flex-shrink-0 ${selectedCategory === category ? 'text-xl sm:text-2xl' : ''}`} />
+                        <span className="truncate">{category}</span>
+                      </button>
                     </li>
                   ))}
                 </ul>
@@ -94,9 +127,50 @@ export const Menu = ({ darkMode, foodData }: MenuProps) => {
 
             {/* Menu Items Section */}
             <div className="w-full md:w-3/4">
-              <h2 className="text-xl sm:text-2xl font-semibold mb-3 md:mb-4 mt-4 text-center md:text-end md:pr-10 text-[var(--text-light)] dark:text-[var(--text-dark)]">
-                {selectedCategory}
-              </h2>
+              <div className="flex justify-end items-center mb-3 md:mb-4 mt-4">
+                {/* <h2 className="text-xl sm:text-2xl font-semibold text-[var(--text-light)] dark:text-[var(--text-dark)]">
+                  {selectedCategory}
+                </h2> */}
+                
+                {/* Filter hai pirce ke liye  */}
+                <DropdownMenu>
+                  <DropdownMenuTrigger className="flex items-center gap-2  px-3 py-1 rounded-md text-sm sm:text-base hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors cursor-pointer">
+                    <RxMixerHorizontal className='text-[var(--text-light)] dark:text-[var(--text-dark)]'/>
+                    <span className='text-[var(--text-light)] dark:text-[var(--text-dark)]'>
+                      {sortOption === 'price-low-high' && 'Price: Low to High'}
+                      {sortOption === 'price-high-low' && 'Price: High to Low'}
+                      {sortOption === 'rating' && 'Top Rated'}
+                      {!sortOption && 'Sort By'}
+                    </span>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent className=" dark:bg-[var(--Dark-card-bg)] border dark:border-gray-700">
+                    <DropdownMenuItem 
+                      className="cursor-pointer focus:bg-orange-100 dark:focus:bg-gray-700"
+                      onClick={() => setSortOption('')}
+                    >
+                      Relevance
+                    </DropdownMenuItem>
+                    <DropdownMenuItem 
+                      className="cursor-pointer focus:bg-orange-100 dark:focus:bg-gray-700"
+                      onClick={() => setSortOption('price-low-high')}
+                    >
+                      Price: Low to High
+                    </DropdownMenuItem>
+                    <DropdownMenuItem 
+                      className="cursor-pointer focus:bg-orange-100 dark:focus:bg-gray-700"
+                      onClick={() => setSortOption('price-high-low')}
+                    >
+                      Price: High to Low
+                    </DropdownMenuItem>
+                    <DropdownMenuItem 
+                      className="cursor-pointer focus:bg-orange-100 dark:focus:bg-gray-700"
+                      onClick={() => setSortOption('rating')}
+                    >
+                      Top Rated
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              </div>
               
               {filteredItems.length === 0 ? (
                 <p className="text-[var(--text-secondary)] dark:text-[var(--darkgray-2)] text-center">
@@ -104,7 +178,6 @@ export const Menu = ({ darkMode, foodData }: MenuProps) => {
                 </p>
               ) : (
                 <>
-                
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                     {paginatedItems.map(item => (
                       <Link to={`/item/${item.id}`} key={item.id} className="block">
@@ -160,17 +233,22 @@ export const Menu = ({ darkMode, foodData }: MenuProps) => {
                             />
                           </PaginationItem>
                           
-                          {Array.from({ length: totalPages }, (_, i) => i + 1).map(page => (
-                            <PaginationItem key={page}>
-                              <PaginationLink
-                                isActive={page === currentPage}
-                                onClick={() => handlePageChange(page)}
-                                className='cursor-pointer'
-                              >
-                                {page}
-                              </PaginationLink>
-                            </PaginationItem>
-                          ))}
+                          {getPaginationRange(currentPage, totalPages).map((page, idx) => (
+                           <PaginationItem key={idx}>
+                             {page === '...' ? (
+                               <span className="px-2">...</span>
+                             ) : (
+                               <PaginationLink
+                                 isActive={page === currentPage}
+                                 onClick={() => handlePageChange(Number(page))}
+                                 className="cursor-pointer"
+                               >
+                                 {page}
+                               </PaginationLink>
+                             )}
+                           </PaginationItem>
+                         ))}
+
                           
                           <PaginationItem>
                             <PaginationNext 
@@ -193,4 +271,4 @@ export const Menu = ({ darkMode, foodData }: MenuProps) => {
   );
 };
 
-export default Menu
+export default Menu;

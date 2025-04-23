@@ -38,11 +38,9 @@ const AddItemModal = ({ onClose }: { onClose: () => void }) => {
       name: "",
       category: CATEGORIES[0].name,
       image: "",
-      // price:0
     },
   });
 
-  // Handle image compression and conversion to data URL
   const handleImageChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
@@ -52,7 +50,7 @@ const AddItemModal = ({ onClose }: { onClose: () => void }) => {
       }
   
       const options = {
-        maxSizeMB: 0.05, // = 50KB
+        maxSizeMB: 0.05,
         maxWidthOrHeight: 800,
         useWebWorker: true,
         fileType: "image/webp"
@@ -65,9 +63,6 @@ const AddItemModal = ({ onClose }: { onClose: () => void }) => {
   
         form.setValue("image", compressedDataUrl);
         setPreviewImage(compressedDataUrl);
-  
-        console.log('Original file size:', (file.size / 1024).toFixed(2), 'KB');
-        console.log('Compressed file size:', (compressedFile.size / 1024).toFixed(2), 'KB');
       } catch (error) {
         console.error('Compression error:', error);
         alert('Failed to compress image');
@@ -77,10 +72,8 @@ const AddItemModal = ({ onClose }: { onClose: () => void }) => {
     }
   };
   
-  // Form submission handler
   const onSubmit = (values: z.infer<typeof formSchema>) => {
     setIsSubmitting(true);
-    
     try {
       addMenuItem(values);
       onClose();
@@ -92,13 +85,13 @@ const AddItemModal = ({ onClose }: { onClose: () => void }) => {
   };
 
   return (
-    <div className="fixed inset-0 backdrop-filter backdrop-blur-lg flex items-center justify-center z-50">
-      <div className="bg-[var(--bg-light)] rounded-xl shadow-xl w-full max-w-md p-6 max-h-[90vh] overflow-y-auto">
+    <div className="fixed inset-0 backdrop-filter backdrop-blur-lg flex items-center justify-center z-50 p-4">
+      <div className="bg-[var(--bg-light)] rounded-xl shadow-xl w-full max-w-md p-4 sm:p-6 max-h-[90vh] overflow-y-auto">
         <div className="flex justify-between items-center mb-4">
-          <h2 className="text-2xl font-bold text-gray-800">Add New Menu Item</h2>
+          <h2 className="text-xl sm:text-2xl font-bold text-gray-800">Add New Menu Item</h2>
           <button 
             onClick={onClose}
-            className="text-gray-500 hover:text-[var(--label)] cursor-pointer"
+            className="text-gray-500 hover:text-[var(--label)] cursor-pointer text-xl"
           >
             <TbLetterX/>
           </button>
@@ -150,10 +143,7 @@ const AddItemModal = ({ onClose }: { onClose: () => void }) => {
               render={({ field }) => (
                 <FormItem>
                   <FormLabel>Category *</FormLabel>
-                  <Select 
-                    onValueChange={field.onChange} 
-                    defaultValue={field.value}
-                  >
+                  <Select onValueChange={field.onChange} defaultValue={field.value}>
                     <FormControl>
                       <SelectTrigger>
                         <SelectValue placeholder="Select a category" />
@@ -213,19 +203,19 @@ const AddItemModal = ({ onClose }: { onClose: () => void }) => {
               )}
             />
 
-            <div className="flex space-x-3 pt-2">
+            <div className="flex flex-col sm:flex-row gap-3 pt-2">
               <Button
                 type="button"
                 onClick={onClose}
                 variant="outline"
-                className="w-1/2"
+                className="w-full sm:w-1/2"
               >
                 Cancel
               </Button>
               <Button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-1/2"
+                className="w-full sm:w-1/2"
               >
                 {isSubmitting ? 'Adding...' : 'Add Item'}
               </Button>
@@ -242,7 +232,12 @@ export const MenuItems = () => {
   const [editingItem, setEditingItem] = useState<null | any>(null);
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
-  const itemsPerPage = 5;
+  
+  // Responsive items per page
+  const itemsPerPage = typeof window !== 'undefined' ? 
+    (window.innerWidth < 640 ? 3 : 
+     window.innerWidth < 768 ? 4 : 
+     window.innerWidth < 1024 ? 5 : 6) : 5;
 
   // Calculate the pagination 
   const indexOfLastItem = currentPage * itemsPerPage;
@@ -267,13 +262,13 @@ export const MenuItems = () => {
   };
 
   return (
-    <div className="p-8">
+    <div className="p-4 sm:p-6 md:pl-20 lg:pl-64 ">
       <div className="max-w-7xl mx-auto">
-        <div className="flex justify-between items-center mb-8">
-          <h1 className="text-3xl font-bold font-serif text-black">Menu Items</h1>
+        <div className="flex flex-col sm:flex-row justify-between items-center sm:items-center mb-6 gap-4">
+          <h1 className="text-2xl sm:text-3xl font-bold font-serif text-black">Menu Items</h1>
           <Button 
             onClick={() => setIsAddModalOpen(true)}
-            className="flex items-center gap-2 cursor-pointer"
+            className="flex items-center gap-2 cursor-pointer w-full sm:w-auto"
           >
             <IoMdAdd /> Add Item
           </Button>
@@ -285,22 +280,22 @@ export const MenuItems = () => {
           </div>
         ) : (
           <>
-            <div className="rounded-md border">
-              <Table>
+            <div className="rounded-md border overflow-x-auto">
+              <Table className="min-w-full">
                 <TableHeader>
-                  <TableRow className='text-lg font-light'>
-                    <TableHead>Image</TableHead>
-                    <TableHead>Name</TableHead>
-                    <TableHead>Category</TableHead>
-                    <TableHead>Price</TableHead>
-                    <TableHead className="text-right">Actions</TableHead>
+                  <TableRow className='text-sm sm:text-lg font-light'>
+                    <TableHead className="px-2 sm:px-4">Image</TableHead>
+                    <TableHead className="px-2 sm:px-4">Name</TableHead>
+                    <TableHead className="px-2 sm:px-4">Category</TableHead>
+                    <TableHead className="px-2 sm:px-4">Price</TableHead>
+                    <TableHead className="px-2 sm:px-4 text-right">Actions</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
                   {currentItems.map(item => (
-                    <TableRow key={item.id}>
-                      <TableCell>
-                        <div className="w-16 h-16 overflow-hidden rounded-md">
+                    <TableRow key={item.id} className="hover:bg-gray-50">
+                      <TableCell className="px-2 sm:px-4 py-3">
+                        <div className="w-12 h-12 sm:w-16 sm:h-16 overflow-hidden rounded-md">
                           <img
                             src={getImageSrc(item.image)}
                             alt={item.name}
@@ -308,20 +303,24 @@ export const MenuItems = () => {
                           />
                         </div>
                       </TableCell>
-                      <TableCell className="font-medium">{item.name}</TableCell>
-                      <TableCell>
-                        <Badge variant="outline" className="capitalize px-3 py-1">
+                      <TableCell className="px-2 sm:px-4 py-3 font-medium text-sm sm:text-base">
+                        {item.name}
+                      </TableCell>
+                      <TableCell className="px-2 sm:px-4 py-3">
+                        <Badge variant="outline" className="capitalize px-2 py-0.5 sm:px-3 sm:py-1 text-xs sm:text-sm">
                           {item.category}
                         </Badge>
                       </TableCell>
-                      <TableCell>₹{item.price.toFixed(2)}</TableCell>
+                      <TableCell className="px-2 sm:px-4 py-3 text-sm sm:text-base">
+                        ₹{item.price.toFixed(2)}
+                      </TableCell>
                     
-                      <TableCell className="text-right space-x-2">
+                      <TableCell className="px-2 sm:px-4 py-3 text-right space-x-1 sm:space-x-2">
                         <Button
                           variant="outline"
                           size="sm"
                           onClick={() => setEditingItem(item)}
-                          className='cursor-pointer'
+                          className='cursor-pointer text-xs sm:text-sm'
                         >
                           Edit
                         </Button>
@@ -329,7 +328,7 @@ export const MenuItems = () => {
                           variant="destructive"
                           size="sm"
                           onClick={() => deleteMenuItem(item.id)}
-                          className='cursor-pointer hover:bg-red-700'
+                          className='cursor-pointer hover:bg-red-700 text-xs sm:text-sm'
                         >
                           Delete
                         </Button>
@@ -352,34 +351,68 @@ export const MenuItems = () => {
                       />
                     </PaginationItem>
 
-                    {pageNumbers.map(number => {
-                      if (
-                        number === 1 || 
-                        number === totalPages || 
-                        (number >= currentPage - 1 && number <= currentPage + 1)
-                      ) {
-                        return (
-                          <PaginationItem key={number}>
-                            <PaginationLink
-                              isActive={number === currentPage}
-                              onClick={() => handlePageChange(number)}
-                              className='cursor-pointer'
-                            >
-                              {number}
-                            </PaginationLink>
-                          </PaginationItem>
-                        );
-                      } else if (
-                        number === currentPage - 2 || number === currentPage + 2
-                      ) {
-                        return (
-                          <PaginationItem key={number}>
+                    {/* Show limited page numbers on mobile */}
+                    {typeof window !== 'undefined' && window.innerWidth < 640 ? (
+                      <>
+                        {currentPage > 2 && (
+                          <PaginationItem>
                             <PaginationEllipsis />
                           </PaginationItem>
-                        );
-                      }
-                      return null;
-                    })}
+                        )}
+                        
+                        {Array.from({ length: 3 }, (_, i) => {
+                          const page = currentPage - 1 + i;
+                          if (page < 1 || page > totalPages) return null;
+                          return (
+                            <PaginationItem key={page}>
+                              <PaginationLink
+                                isActive={page === currentPage}
+                                onClick={() => handlePageChange(page)}
+                                className='cursor-pointer'
+                              >
+                                {page}
+                              </PaginationLink>
+                            </PaginationItem>
+                          );
+                        })}
+                        
+                        {currentPage < totalPages - 1 && (
+                          <PaginationItem>
+                            <PaginationEllipsis />
+                          </PaginationItem>
+                        )}
+                      </>
+                    ) : (
+                      // Show more page numbers on larger screens
+                      pageNumbers.map(number => {
+                        if (
+                          number === 1 || 
+                          number === totalPages || 
+                          (number >= currentPage - 1 && number <= currentPage + 1)
+                        ) {
+                          return (
+                            <PaginationItem key={number}>
+                              <PaginationLink
+                                isActive={number === currentPage}
+                                onClick={() => handlePageChange(number)}
+                                className='cursor-pointer'
+                              >
+                                {number}
+                              </PaginationLink>
+                            </PaginationItem>
+                          );
+                        } else if (
+                          number === currentPage - 2 || number === currentPage + 2
+                        ) {
+                          return (
+                            <PaginationItem key={number}>
+                              <PaginationEllipsis />
+                            </PaginationItem>
+                          );
+                        }
+                        return null;
+                      })
+                    )}
 
                     <PaginationItem>
                       <PaginationNext

@@ -16,4 +16,30 @@ export type Category = {
       { emoji: "🐟", name: "Seafood Dish" },
       { emoji: "🍔", name: "Burger & Fries" },
       { emoji: "🍱", name: "Value Combo Pack" },
+      { emoji: "🍱", name: "Chinese" },
+      { emoji: "🍱", name: "Veg" },
+      { emoji: "🍱", name: "Asian" },
+      { emoji: "🍱", name: "Indian" },
+      { emoji: "🍱", name: "English" },
+      { emoji: "🍱", name: "American" },
+      { emoji: "🍱", name: "Salad" },
+      { emoji: "🍱", name: "Drinks" },
+      { emoji: "🍱", name: "Desserts" },
+ 
     ];
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 

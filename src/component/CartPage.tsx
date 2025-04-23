@@ -51,7 +51,7 @@ const CartPage = ({ darkMode }: {
   return (
     <div className={`${darkMode && "dark"}`}>
       <div className="fixed inset-0 z-50 overflow-y-auto">
-        <div className="flex items-center justify-center min-h-screen pt-4 xs:pt-5 sm:pt-6 px-2 xs:px-3 sm:px-4 pb-10 xs:pb-16 sm:pb-20 text-center sm:block sm:p-0">
+        <div className="flex items-center justify-center min-h-screen pt-10 xs:pt-15 sm:pt-16 px-2 xs:px-3 sm:px-4 pb-10 xs:pb-16 sm:pb-20 text-center sm:block sm:p-0">
           {isCartLoading && (
             <div className="fixed inset-0 flex items-center justify-center z-50 bg-[var(--bg-light)] dark:bg-[var(--bg-dark)] bg-opacity-30">
               <div className="animate-spin rounded-full h-10 xs:h-12 w-10 xs:w-12 border-b-2 border-orange-500"></div>

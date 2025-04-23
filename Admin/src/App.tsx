@@ -6,11 +6,11 @@ import Order from './components/Order';
 
 const Layout = () => {
   return (
-    <div className="flex min-h-screen bg-gray-100">
+    <div className=" min-h-screen">
       <Sidebar />
-      <div className="ml-64 flex-1">
+     
         <Outlet />
-      </div>
+      
     </div>
   );
 };
