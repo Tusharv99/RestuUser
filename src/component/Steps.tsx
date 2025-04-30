@@ -1,14 +1,8 @@
-import React from 'react'
-import step1 from "../assets/step1.webp"
-import step2 from "../assets/step2.webp"
-import step3 from "../assets/step3.webp"
-import step4 from "../assets/step4.webp"
+interface stepsProps {
+  darkMode: boolean;
+}
 
-
-
-const Steps = ({ darkMode }: { 
-  darkMode: boolean; 
-})  => {
+const Steps: React.FC<stepsProps> = ({ darkMode }) => {
   return (
     <div className={`${darkMode && "dark"}`}>
       <div className='bg-[var(--bg-light)] dark:bg-[var(--bg-dark)] w-full px-4 xs:px-6 sm:px-10 md:px-16 lg:px-20 xl:px-40 pt-6 sm:pt-10 md:pt-16 lg:pt-20 xl:pt-30'>

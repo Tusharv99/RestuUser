@@ -3,17 +3,19 @@ import QuickPickFood from "./Pick";
 import CartPage from "./CartPage";
 import Steps from "./Steps";
 
-const Home = () => {
+interface HomeProps {
+  darkMode: boolean;
+  toggleDarkMode: () => void;
+}
+
+const Home: React.FC<HomeProps> = ({ darkMode, toggleDarkMode }) => {
   return (
     <>
-    
-      <Hero/>
-      <Steps/>
-      <QuickPickFood />
-      <CartPage />
-     
-
-    </>
+      <Hero darkMode={darkMode} toggleDarkMode={toggleDarkMode} />
+      <Steps darkMode={darkMode} />
+      <QuickPickFood darkMode={darkMode}  />
+      <CartPage darkMode={darkMode} toggleDarkMode={toggleDarkMode} />
+      </>
   );
 };
 

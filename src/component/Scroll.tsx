@@ -1,7 +1,11 @@
-import { useEffect } from 'react';
+import { ReactNode, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 
-const ScrollToTop = ({ children }) => {
+interface ScrollToTopProps {
+  children?: ReactNode; 
+}
+
+const ScrollToTop = ({ children }: ScrollToTopProps) => {
   const { pathname } = useLocation();
 
   useEffect(() => {

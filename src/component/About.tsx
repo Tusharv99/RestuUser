@@ -1,4 +1,3 @@
-import React from 'react'
 import food from "../assets/foodplate.png"
 import about1 from "../assets/about1.jpg"
 import about2 from "../assets/about2.jpg"
@@ -7,9 +6,13 @@ import sign from "../assets/sign.png"
 import { CiCircleCheck } from "react-icons/ci";
 
 
-const About = ({ darkMode }: { 
-  darkMode: boolean; 
-})  => {
+
+interface AboutProps {
+  darkMode: boolean;
+  toggleDarkMode: () => void;
+}
+
+const About : React.FC<AboutProps> = ({ darkMode }) => {
   return (
     <div className={`${darkMode && "dark" }`}>
       <main className='bg-[var(--bg-light)] dark:bg-[var(--bg-dark)] flex flex-col items-center'>

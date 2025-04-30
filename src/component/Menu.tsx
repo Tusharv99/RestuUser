@@ -1,4 +1,3 @@
-import React from 'react'
 import { useMenu } from '../context/MenuContext'
 import { CiStar } from "react-icons/ci";
 import { FaAngleRight } from "react-icons/fa6";
@@ -227,9 +226,8 @@ export const Menu = ({ darkMode, foodData }: MenuProps) => {
                         <PaginationContent className='text-[var(--text-light)] dark:text-[var(--text-dark)] text-xs sm:text-sm'>
                           <PaginationItem>
                             <PaginationPrevious 
-                              onClick={() => handlePageChange(currentPage - 1)}
-                              disabled={currentPage === 1}
-                              className='cursor-pointer'
+                               onClick={() => currentPage > 1 && handlePageChange(currentPage - 1)} // No click if at the first page
+                               className='cursor-pointer'
                             />
                           </PaginationItem>
                           
@@ -252,9 +250,8 @@ export const Menu = ({ darkMode, foodData }: MenuProps) => {
                           
                           <PaginationItem>
                             <PaginationNext 
-                              onClick={() => handlePageChange(currentPage + 1)}
-                              disabled={currentPage === totalPages}
-                              className='cursor-pointer'
+                               onClick={() => currentPage < totalPages && handlePageChange(currentPage + 1)} // No click if at the last page
+                               className='cursor-pointer' 
                             />
                           </PaginationItem>
                         </PaginationContent>

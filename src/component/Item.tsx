@@ -15,9 +15,13 @@ import {
   CarouselPrevious,
 } from "../components/ui/carousel";
 
-const Item = ({ darkMode }: { 
-  darkMode: boolean; 
-})  => {
+interface ItemProps {
+  darkMode: boolean;
+  toggleDarkMode: () => void;
+}
+
+
+const Item : React.FC<ItemProps> = ({ darkMode }) => {
   const { id } = useParams();
   const navigate = useNavigate();
   const { addToCart, cartItems, updateQuantity } = useCart();
@@ -91,6 +95,7 @@ const Item = ({ darkMode }: {
   if (!item) return null;
 
   return (
+    <div className={`${darkMode && "dark" }`}>
     <div className="w-full min-h-screen py-40 px-4 sm:px-6 md:px-10 lg:px-20 xl:px-40 flex justify-center items-start bg-[var(--bg-light)] dark:bg-[var(--bg-dark)]">
       <div className="bg-[var(--bg-light)] dark:bg-[var(--card-bg)] flex flex-col md:flex-row gap-8 p-4 sm:p-6 md:p-8 rounded-xl w-full max-w-6xl relative shadow-[0px_0px_70px_2px_rgba(0,_0,_0,_0.1)] overflow-hidden">
         
@@ -176,6 +181,7 @@ const Item = ({ darkMode }: {
             )}
           </button>
         </div>
+      </div>
       </div>
     </div>
   );

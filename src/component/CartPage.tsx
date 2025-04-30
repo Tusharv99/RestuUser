@@ -8,9 +8,13 @@ type PortionOption = {
   multiplier: number;
 };
 
-const CartPage = ({ darkMode }: { 
-  darkMode: boolean; 
-})  => {
+interface CartProps {
+  darkMode: boolean;
+  toggleDarkMode: () => void;
+}
+
+
+const CartPage :React.FC<CartProps> = ({ darkMode }) => {
   const navigate = useNavigate();
   const [showPortionDropdown, setShowPortionDropdown] = useState<Record<number, boolean>>({});
   

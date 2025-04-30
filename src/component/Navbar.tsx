@@ -4,7 +4,7 @@ import { TbLetterX } from "react-icons/tb";
 import { FaSun, FaMoon } from "react-icons/fa";
 import { FiShoppingCart } from "react-icons/fi";
 import { useCart } from '../context/CartContext';
-import React, { useState } from "react";
+import React from "react";
 
 interface Props {
   darkMode: boolean;

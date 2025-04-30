@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { useCart } from '../context/CartContext';
 import { Link } from 'react-router-dom';
 import { FiShoppingCart, FiCreditCard, FiSmartphone } from "react-icons/fi";
@@ -27,7 +26,7 @@ const formSchema = z.object({
   upiId: z.string().optional(),
 }).superRefine((data,ctx)=>{
   if(data.paymentMethod === "card"){
-    if(!data.cardNumber || !data.cardNumber.length < 16){
+     if (!data.cardNumber || data.cardNumber.length < 16) {
       ctx.addIssue({
         code:z.ZodIssueCode.custom,
         message: 'Card number must be 16 digits',
@@ -57,12 +56,14 @@ const formSchema = z.object({
     })
   }
 })
+interface CheckProps {
+  darkMode: boolean;
+  toggleDarkMode: () => void;
+}
 
-const CheckoutPage = ({ darkMode }: { 
-  darkMode: boolean; 
-})  => {
+
+const CheckoutPage: React.FC<CheckProps> = ({ darkMode })  => {
   const { cartItems, totalPrice } = useCart();
-  const { totalItems, toggleCart } = useCart();
   
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -87,6 +88,7 @@ const CheckoutPage = ({ darkMode }: {
   const onSubmit = (values: z.infer<typeof formSchema>) => {
     console.log("Order submitted", values, cartItems)
   }
+  
 
   return (
     <div className={`${darkMode && "dark"}`}>

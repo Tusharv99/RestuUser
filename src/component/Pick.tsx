@@ -4,7 +4,23 @@ import { useCart } from "../context/CartContext";
 import foodData from "../data/foorData";
 import { Link } from "react-router-dom";
 
-const CategoryButton = ({ label, active, onClick }) => {
+interface FoodItem {
+  id: number;
+  name: string;
+  price: number;
+  image: string;
+  rating: number;
+  category: string;
+  description?: string;
+}
+
+interface CategoryButtonProps {
+  label: string;
+  active: boolean;
+  onClick: () => void;
+}
+
+const CategoryButton: React.FC<CategoryButtonProps> = ({ label, active, onClick }) => {
   return (
     <button
       className={`flex items-center gap-2 xs:gap-3 px-3 xs:px-4 py-2 xs:py-3 rounded-full transition-all text-sm xs:text-base sm:text-lg w-full cursor-pointer ${
@@ -34,12 +50,11 @@ const CategoryButton = ({ label, active, onClick }) => {
   );
 };
 
-const FoodCard = ({ food }) => {
+const FoodCard: React.FC<{ food: FoodItem }> = ({ food }) => {
   const [count, setCount] = useState<number>(0);
   const { addToCart, updateQuantity } = useCart();
 
   const increment = () => {
-    
     const newCount = count + 1;
     setCount(newCount);
     if (newCount === 1) {
@@ -48,7 +63,7 @@ const FoodCard = ({ food }) => {
         name: food.name,
         price: food.price,
         image: food.image,
-        description:""
+        description: ""
       });
     } else {
       updateQuantity(food.id, newCount);
@@ -62,15 +77,14 @@ const FoodCard = ({ food }) => {
   };
 
   return (
-   
     <div className="bg-[var(--bg-light)] dark:bg-neutral-700 rounded-xl shadow-md mx-auto xs:ml-2 sm:ml-5 pb-2 xs:pb-3 sm:pb-4 hover:shadow-lg hover:scale-105 transition-all duration-200 h-full w-[90%] xs:w-[85%] sm:w-[80%]">
       <Link to={`/item/${food.id}`} className="block">
-      <img
-        src={food.image}
-        alt={food.name}
-        loading="lazy"
-        className="w-full h-24 xs:h-28 sm:h-32 md:h-36 lg:h-40 object-cover rounded-md mb-2 xs:mb-3 sm:mb-4"
-      />
+        <img
+          src={food.image}
+          alt={food.name}
+          loading="lazy"
+          className="w-full h-24 xs:h-28 sm:h-32 md:h-36 lg:h-40 object-cover rounded-md mb-2 xs:mb-3 sm:mb-4"
+        />
       </Link>
       <h3 className="text-sm xs:text-base sm:text-lg md:text-xl font-bold text-black dark:text-[var(--text-dark)] pl-2 xs:pl-3 sm:pl-4">
         {food.name}
@@ -105,13 +119,17 @@ const FoodCard = ({ food }) => {
     </div>
   );
 };
+interface QuickPickFoodProps {
+  darkMode: boolean;
+}
 
-const QuickPickFood = () => {
-  const [selectedCategory, setSelectedCategory] = useState("Chicken");
-  const categories = ["Chicken", "Seafood", "Burger", "Combo"];
-  const filteredItems = foodData.filter((item) => item.category === selectedCategory);
+const QuickPickFood: React.FC<QuickPickFoodProps> = ({ darkMode }) => {
+  const [selectedCategory, setSelectedCategory] = useState<string>("Chicken");
+  const categories: string[] = ["Chicken", "Seafood", "Burger", "Combo"];
+  const filteredItems = foodData.filter((item: FoodItem) => item.category === selectedCategory);
 
   return (
+    <div className={`${darkMode && "dark"}`}>
     <div className="bg-gray-100/60 dark:bg-neutral-900 w-full py-10 xs:py-14 sm:py-18 md:py-20 lg:py-24 xl:py-28 px-3 xs:px-4 sm:px-6 md:px-8 lg:px-12 xl:px-20 mx-auto">
       <div className="container mx-auto flex flex-col md:flex-row gap-4 xs:gap-5 sm:gap-6 md:gap-8 lg:gap-10">
         {/* Left Side Category Buttons */}
@@ -130,9 +148,9 @@ const QuickPickFood = () => {
             ))}
           </div>
           <Link to="/menu">
-          <button className="bg-[var(--accent-color)] hover:bg-orange-600 transition-colors text-white py-2 text-lg items-center justify-center rounded-4xl w-full mt-6 cursor-pointer">
-            See All Items
-          </button>
+            <button className="bg-[var(--accent-color)] hover:bg-orange-600 transition-colors text-white py-2 text-lg items-center justify-center rounded-4xl w-full mt-6 cursor-pointer">
+              See All Items
+            </button>
           </Link>
         </div>
 
@@ -145,6 +163,7 @@ const QuickPickFood = () => {
           </div>
         </div>
       </div>
+    </div>
     </div>
   );
 };

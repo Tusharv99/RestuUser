@@ -1,10 +1,12 @@
-import React from "react";
 import { FaLinkedin, FaInstagram, FaYoutube } from "react-icons/fa";
 import { Link } from "react-router-dom";
 
-const Footer = ({ darkMode }: { 
-  darkMode: boolean; 
-}) => {
+interface FooterProps {
+  darkMode: boolean;
+  toggleDarkMode: () => void;
+}
+
+const Footer: React.FC<FooterProps> = ({ darkMode }) => {
   return (
     <div className={`${darkMode && "dark" }`}>
       <footer className="bg-neutral-900 text-white py-4 sm:py-6 md:py-8 px-4 sm:px-6 md:px-10 dark:border-t dark:border-t-orange-300">

@@ -1,4 +1,3 @@
-// Login.tsx
 import { useState } from "react";
 import { 
   Card, 
@@ -21,10 +20,13 @@ import login from "../assets/login.png"
 
 export type UserType = "admin" | "customer";
 
-export function Login({ darkMode }: { 
-  darkMode: boolean; 
-})  {
-  const [userType, setUserType] = useState<UserType>("customer");
+interface LoginProps {
+  darkMode: boolean;
+  toggleDarkMode: () => void;
+}
+
+const Login: React.FC<LoginProps> = ({ darkMode }) => {
+  const [userType ] = useState<UserType>("customer");
 
   // Login form state
   const [email, setEmail] = useState("");

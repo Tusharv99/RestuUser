@@ -5,11 +5,13 @@ import hero3 from '../assets/land3.png';
 import hero4 from '../assets/land4.png';
 import hero5 from '../assets/land5.webp';
 
+interface HeroProps {
+  darkMode: boolean;
+  toggleDarkMode: () => void;
+}
 
 const images: string[] = [hero1, hero2, hero3, hero4, hero5];
-const Hero = ({ darkMode }: { 
-  darkMode: boolean; 
-})  => {
+const Hero : React.FC<HeroProps> = ({ darkMode }) => {
   const [img, setImg] = useState<number>(0);
 
   useEffect(() => {

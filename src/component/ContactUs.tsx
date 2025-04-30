@@ -1,4 +1,3 @@
-import React, { useState } from "react";
 import { MessageCircle, Mail, Phone, Linkedin, Instagram, Youtube, Send } from "lucide-react";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
@@ -15,9 +14,13 @@ const formSchema = z.object({
   subject: z.string().min(1, "Subject is required")
 });
 
-const ContactUs = ({ darkMode }: { 
-  darkMode: boolean; 
-}) => {
+
+interface ContactProps {
+  darkMode: boolean;
+  toggleDarkMode: () => void;
+}
+
+const ContactUs:React.FC<ContactProps> = ({ darkMode }) => {
 
   
   const form = useForm<z.infer<typeof formSchema>>({

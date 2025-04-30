@@ -14,7 +14,9 @@ import Footer from './component/Footer';
 import Item from './component/Item';
 import Menu from './component/Menu';
 import ScrollToTop from './component/Scroll';
-import foodData from '../src/data/foorData'; // Import your food data
+import foodData from '../src/data/foorData'; 
+
+
 
 function App() {
   const [darkMode, setDarkMode] = useState(false);
@@ -48,7 +50,7 @@ function App() {
 interface AppContentProps {
   darkMode: boolean;
   toggleDarkMode: () => void;
-  foodData: any[]; // Or use your specific FoodItem type
+  foodData: any[]; 
 }
 
 function AppContent({ darkMode, toggleDarkMode, foodData }: AppContentProps) {
